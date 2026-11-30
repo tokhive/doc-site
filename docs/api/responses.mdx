@@ -116,6 +116,16 @@ If a stream fails after output has started, it ends with an `error` event, and n
 
 A conversation that carries Codex's session headers stays on the provider account that served it, which keeps the upstream prompt cache warm. When the history can move, for example after that account becomes unavailable, it continues on another account. When it cannot, the call returns `409 session_context_unavailable`.
 
+## Gemini models
+
+A request for a Gemini model is converted to the [Gemini API](gemini.mdx), and its result back into Responses' format, streaming or not. Supply and billing are those of the Gemini API. Gemini models are not in `/v1/models`, so enter the model ID by hand.
+
+- **Input:** `instructions` and `system` or `developer` messages are joined into the system instruction. User text, inline base64 images and files, assistant text, function calls and their text results are carried.
+- **Reasoning:** `reasoning.effort` sets the thinking level. Gemini models can't turn thinking off: `none` is sent as `low`, and `X-Hive-Adjusted-Params` says so. Thoughts come back as `reasoning` items, and a call's thought signature comes back in `encrypted_content`. Send the output back unchanged so the model keeps its reasoning.
+- **Settings:** `temperature`, `top_p`, `max_output_tokens` and `text.format` take effect. `metadata`, `user`, `truncation` and similar fields are dropped and named in `X-Hive-Ignored-Params`.
+- **Tools:** function tools are supported. `web_search` on its own becomes Google Search, but can't be mixed with function tools.
+- **Refused with `400`:** `store: true`, `previous_response_id`, `background: true`, `prompt`, remote URLs and file IDs, and other tool types.
+
 ## Codex
 
 ```http
