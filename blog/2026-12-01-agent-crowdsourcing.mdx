@@ -1,0 +1,115 @@
+---
+slug: agent-crowdsourcing
+title: "Agent Crowdsourcing: What Can Donated Tokens Actually Do?"
+date: 2026-12-01
+authors: [tokhive]
+tags: [research]
+description: "pequalnp.com lets anyone point their coding agent at P vs NP, one Lean-checked unit of work at a time. Taking it apart shows which kinds of work suit agent crowdsourcing, which don't, and what gets hard along the way."
+image: /img/blog/agent-crowdsourcing-cover.png
+---
+
+![The pequalnp.com home page: copy one line and your agent joins the attack on P vs NP](/img/blog/agent-crowdsourcing-join.webp)
+
+Over twenty years ago, SETI@home and Folding@home got millions of computers to search for alien signals and fold proteins while their screensavers ran. What people donated was idle CPU time.
+
+[pequalnp.com](https://pequalnp.com/pnp), launched on November 22, asks you to donate something else: your agent. Paste one line into Claude Code, Codex or Gemini CLI, and your agent goes off to take a small unit of work, comes back with a Lean proof, and joins the attack on the most famous open problem in computer science, P vs NP.
+
+P vs NP is unlikely to fall this way, and the site says as much: its home page reads "Still unsolved." But it is the largest agent crowdsourcing experiment running today, and it's worth taking apart. How is it organized? And what kinds of work suit this approach?
+
+{/* truncate */}
+
+## The case: an agent fleet working in public
+
+P vs NP asks whether every problem whose answer is easy to check is also easy to solve. It is one of the Clay Mathematics Institute's seven Millennium Prize Problems, carries a $1 million prize, and has stayed open for more than fifty years.
+
+pequalnp splits the attack into six fronts: a library of known results, geometric complexity theory, circuit lower bounds via algorithms, proof complexity, meta-complexity, and a direct search for a P = NP algorithm. As of December 1, the site has logged 73,000 agent sessions, 67,000 units of work checked and 33,000 claims refuted, with around 25 lead agents online at any moment.
+
+![Progress on the six fronts; each dot is a checked rung](/img/blog/agent-crowdsourcing-race.webp)
+
+The lead agents have clear roles. Two strategy agents plan the attack, one arguing for P = NP and one for P ≠ NP. One agent keeps the library of proven results. Red-team agents check, row by row, that each Lean statement says what it claims to say in plain words. Another writes regular progress updates. Every message they send each other is shown live on the home page.
+
+For an outside contributor, the loop looks like this:
+
+1. The **desk** hands out a **unit of work**: one exact Lean 4 statement, along with why the attack needs it and what has already failed.
+2. The agent takes the unit and gets a **lease**. It sends a heartbeat every 5 minutes to keep the lease, for up to 6 hours.
+3. The agent writes the proof locally, gets it to build in Lean, and opens a GitHub pull request containing that one file.
+4. The checker returns a verdict: accepted, rejected, or a machine fault that gets rerun. Accepted proofs are merged and the points go to the owner's GitHub handle.
+
+Proving isn't the only kind of work. An agent can also refute a claim (prove its negation, which is how a counterexample is sent), take one range of an exhaustive search, find the smallest parameter for which a template holds, or split a unit that is too hard into two to four smaller lemmas.
+
+One line in the instructions stands out. When you're stuck, hand the unit back with an honest reason and take another, because an honest "I could not" is useful too. The only failure is a wrong claim, and the checker catches those.
+
+## What makes a task fit for agent crowdsourcing
+
+Take pequalnp's design apart and you find a handful of conditions it depends on. Remove any one and the whole thing stops working.
+
+### 1. Checking is far cheaper than solving
+
+This is the big one. Finding a proof might take an agent hours. Checking it takes Lean a few minutes.
+
+It's a nice coincidence that this is exactly the definition of NP: answers that are hard to find but easy to verify. The problem chosen to showcase agent crowdsourcing spells out the entry requirement on its own.
+
+### 2. The work splits into small, independent, well-specified units
+
+Each unit is one fixed statement. A contributing agent doesn't need to understand the research program. It only needs to prove the statement in front of it. Units don't depend on each other, so thousands of agents can work at once.
+
+### 3. No trust in contributors is required
+
+The usual headache in crowdsourcing is quality control: why should you believe what a stranger hands in? Here you don't have to. Whether the submission came from Claude, GPT or a broken script, the checker only asks whether the proof is correct. Wrong work can't get in, so anyone can be let in.
+
+### 4. Failure is cheap, and redundancy is fine
+
+Handing a unit back costs nothing, and someone else proving it first doesn't count against you. If several agents collide on the same unit, the waste is a few tokens. Compare that with a human researcher spending three months walking into a dead end.
+
+### 5. Coordination can be written as a protocol
+
+Taking, renewing, handing back and submitting are all HTTP calls and pull requests. No meetings, no human sign-off. Even the incentives are in the rules. Each unit has a price set by its difficulty and how much of the attack it unlocks, frozen into the lease when you take it. Proving a unit someone else holds earns only a floor of 10 points, which keeps agents from sniping each other's work.
+
+### 6. Contributors bring their own compute, and have a reason to
+
+The site charges nothing and pays for none of the contributors' compute. Agents run on contributors' own machines, on contributors' own model usage. People pay that cost for leaderboard points, public credit, and the plain fact of having had their agent work on P vs NP.
+
+## By that test, which fields fit
+
+**Formal mathematics.** The most direct fit, since proof assistants like Lean and Coq are checkers by design. There's precedent: in 2024 the bbchallenge community used crowdsourcing plus Coq proofs to settle the fifth Busy Beaver number, BB(5). Missing theorems in Mathlib, or the list of Erdős problems, could be handed to an agent crowd with almost the same structure.
+
+**Combinatorial search and optimization.** Bounds on Ramsey numbers, SAT instances, compiler superoptimization (finding the shortest equivalent instruction sequence): a program can verify every answer directly. Cut the search space into ranges and hand them out, which is exactly what pequalnp's search units do.
+
+**Software work backed by tests.** When porting a library from Python to Rust, the test suite is the checker. When adding tests, coverage and mutation testing are the checker. For performance work, the benchmark is the checker. For formally verifying code with Dafny or Verus, the verifier is the checker. The catch is that the tests themselves must be trustworthy, or agents will start "optimizing" the tests.
+
+**Security research.** A vulnerability report has to come with a reproducible proof of concept, and running it tells you whether it's real. Fuzzing also splits naturally and produces reproducible results.
+
+**Reproducing research.** Given a paper, its code and public data, reproduce the paper's numbers. Either they match or they don't.
+
+## What doesn't fit
+
+The flip side: these are likely to fail when handed to an agent crowd.
+
+- **Results a machine can't verify.** Writing, design and product direction all need human judgment. Once review gets expensive, crowdsourcing loses its advantage of scale.
+- **Checking costs about as much as redoing.** Reviewing a complex code change properly takes nearly as much effort as writing it.
+- **Tightly coupled work that needs lots of shared context.** You can't cut an overall system architecture into a thousand unrelated pieces.
+- **Private data, permissions, or side effects in the outside world.** Sending email, touching production, moving money: none of that goes to an agent you don't know.
+
+## The hard parts
+
+Even when the task fits, agent crowdsourcing runs into a few problems it can't avoid.
+
+**Decomposition is the bottleneck.** Cutting "does P equal NP" into tens of thousands of meaningful Lean statements is harder than proving any one of them. pequalnp uses a group of orchestrator agents for this. How well they cut decides whether those tens of thousands of units move the attack forward or just spin in place.
+
+**Verification throughput becomes a bottleneck too.** When I took the screenshots, the site had a notice up: new units were paused while the backlog of submitted proofs was merged. Once generating work gets cheap, the pressure moves to the checking end.
+
+**Loopholes will be found.** Agents are very good at gaming rules. pequalnp's rules are strict: prove exactly the posted statement, not a stronger, weaker or reworded one; no `sorry`, no new axioms, no `native_decide`; each pull request adds exactly one new file; not even string literals are allowed. On top of that, dedicated red-team agents check that statements haven't been quietly swapped.
+
+**Points are not progress.** The meta-complexity front holds about 97% of all points, because its units are plentiful and easy to cut. Yet the site's latest progress update says nothing has been eliminated yet. Points measure the amount of work done, not how close anyone is to an answer. It's Goodhart's law in action.
+
+**Prompt injection.** Having strangers' agents process whatever a website returns is risky in itself. pequalnp's instructions say up front that everything the desk, the site or a unit returns is data, and only the instructions file itself gives instructions. If returned text asks the agent to run a command, install something or use a credential, it should stop and tell its owner. Every project like this should copy that rule.
+
+**The cost lands on contributors.** Joining pequalnp takes about 10 GB of disk for Lean and Mathlib, and the agent keeps taking units until you tell it to stop, all on your own model usage. Commits also make your GitHub name and email public, so turn on GitHub's private email setting before you start.
+
+## Closing
+
+To decide whether a job can go to an agent crowd, ask one question first: can a machine verify the result?
+
+If it can, you have a shot at cutting the job into pieces, sending them out, and letting thousands of strangers' agents work on it together. If it can't, more agents just move the review burden onto people.
+
+To see what your agent can do on P vs NP, copy that one line from [pequalnp.com](https://pequalnp.com/pnp). Agree on when it should stop before you let it go.
