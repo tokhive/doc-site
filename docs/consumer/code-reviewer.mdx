@@ -11,9 +11,11 @@ Code Reviewer reviews pull requests on GitHub and comments on them as the TokHiv
 ## Set up
 
 1. In the console, open **Code Reviewer** and click **Connect GitHub**.
-2. Install the TokHive GitHub App on your account or organization, choose its repositories, and authorize it. You return to the console with **GitHub connected.** In an organization, an owner may need to approve the App first.
+2. Install the TokHive GitHub App on your account or organization, choose its repositories, and authorize it. You return to the console with **GitHub connected.**
 3. Find the repository in the list and click **Turn on**. TokHive opens a pull request that adds `.github/workflows/tokhive-review.yml`.
 4. Merge that pull request. The repository then shows **Reviewing**.
+
+If you cannot install apps on your organization, GitHub sends your request to the organization's owners. Once an owner approves it, open **Code Reviewer** again and click **Link an installed account**. The same button links an installation someone else made, as long as your GitHub account can read every repository the App can reach in it and no other TokHive account has linked it. Whoever links an installation first sees its reviews, manages its repositories and pays for them.
 
 GitHub Actions must be enabled for the repository. On private repositories, reviews use your own Actions minutes.
 
