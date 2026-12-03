@@ -17,7 +17,7 @@ This page collects what you should know before you decide to supply a subscripti
 
 A plan takes work only when the marketplace has set a concurrency limit for it. Otherwise the account shows `plan_not_configured`. Bee reads the plan from the official client's login, or for Google from the account itself. You can't choose it.
 
-A Google account supplies the Gemini models through Antigravity, Google's coding agent. It takes only requests that Consumers send from Antigravity CLI. Other Gemini requests go to Providers' Gemini API and Vertex AI keys.
+A Google account supplies the Gemini models through Antigravity, Google's coding agent. It takes only requests that Consumers send from Antigravity CLI. Other Gemini requests go to Providers' Gemini API and Vertex AI keys. When such a request uses Google Search, Google bills each search to the key's owner, and TokHive charges the Consumer for tokens only. Google's terms also limit Search grounding to apps the key's owner runs, so contributing a key means accepting that risk.
 
 :::caution[Workspace accounts]
 A Team, Business, Enterprise or Edu seat belongs to the organization that pays for it. Supplying it may break that organization's own rules as well as the vendor's terms. Workspace administrators can usually see usage, and on some plans also content, so work you supply may show up in the organization's usage or compliance records. Supply a workspace seat only if you are entitled to.
