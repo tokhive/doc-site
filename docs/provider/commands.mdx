@@ -7,7 +7,7 @@ title: Command Reference
 
 `bee help` lists the commands, and `bee <command> -h` shows a command's options.
 
-Every command accepts `--config PATH` to use a device configuration other than the default (see [Configuration](./configuration.mdx#device-configuration)). `PLATFORM` is `openai`, `claude` or `google`.
+Device commands accept `--config PATH` to use a device configuration other than the default (see [Configuration](./configuration.mdx#device-configuration)). `PLATFORM` is `openai`, `claude` or `google`.
 
 ## Getting started
 
@@ -59,7 +59,7 @@ Pairs this machine with a TokHive account, or resumes a pairing that was interru
 
 ### `bee setup`
 
-Detects the official sign-ins on this machine, only reading them, asks which to supply, and writes the egress configuration. Running it again is safe and is how you add or remove a platform.
+Detects the official sign-ins on this machine, only reading them, asks which to supply, and writes the egress configuration. Running it again is safe and is how you add or remove a platform. Entries you added to the file by hand, such as official API keys, stay as they are, with the targets they need.
 
 | Option | Meaning |
 | --- | --- |
@@ -86,17 +86,30 @@ Stays connected and serves work in the foreground. Stops on Ctrl-C (SIGINT) or S
 
 Shows whether Hive is currently sending work to the account on this platform, and the reasons if not.
 
-### `bee account-status --platform PLATFORM`
+### `bee account-status`
 
-Shows the account Hive has confirmed for this platform and any account change waiting for confirmation.
+Shows, for each platform you supply, the account signed in on this machine beside the account Hive has confirmed and any change waiting for confirmation, and says whether they are the same. When the account signed in here is the one waiting, it prints the `bee confirm-account` command to run, with the full fingerprint filled in.
+
+It reads the sign-in where `bee run` reads it. By default it only reads it locally, without contacting the upstream.
+
+| Option | Meaning |
+| --- | --- |
+| `--platform PLATFORM` | Only this platform. Default: every platform in `egress.json`. |
+| `--verify` | Also check the sign-in with the upstream (OpenAI, Anthropic or Google). A Claude account needs it to show its fingerprint and compare it with Hive. |
+| `--capabilities` | Also read the account's models and quota windows from the upstream. |
+| `--json` | Print the report as JSON. |
+| `--codex-home DIR`, `--codex-store STORE` | Read a Codex sign-in other than the one in `egress.json`. |
+| `--claude-config-dir DIR`, `--claude-store STORE` | Read a Claude Code sign-in other than the one in `egress.json`. |
+
+It fails when Hive can't be asked (for example before pairing) or when a check you asked for with `--verify` or `--capabilities` doesn't complete. A sign-in that can't be read is shown in the report and doesn't make it fail.
 
 ### `bee confirm-account --platform PLATFORM --account-fingerprint FP`
 
-Accepts a new account after you switched accounts in the official client. Take the full fingerprint from `bee account-status`.
+Accepts a new account after you switched accounts in the official client. `bee account-status` prints this command with the full fingerprint filled in.
 
-### `bee codex-status` / `bee claude-status`
-
-Inspect the local official login without contacting Hive: account, plan, expiry and where the login was read from.
+:::note
+`bee codex-status`, `bee claude-status` and `bee antigravity-status` still work and print one platform's local sign-in as JSON, for scripts written against them. Use `bee account-status` instead.
+:::
 
 ## Google
 
@@ -108,11 +121,4 @@ Signs in to the Google account to supply through Antigravity and stores the sign
 | --- | --- |
 | `--no-browser` | Don't open a browser or wait on `localhost:51121`. Open the printed address on any device, sign in, and paste back the whole address the browser is sent to. |
 
-### `bee antigravity-status`
-
-Inspects the sign-in Bee keeps for Google. By default it only reads the file, without contacting anyone.
-
-| Option | Meaning |
-| --- | --- |
-| `--verify` | Ask Google which account and tier the sign-in belongs to. |
-| `--capabilities` | Read the account's Gemini and Claude models and the quota windows of each. |
+To inspect the stored sign-in, run `bee account-status --platform google`. `--verify` asks Google which account and tier it belongs to, and `--capabilities` reads its Gemini and Claude models and the quota windows of each.

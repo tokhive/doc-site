@@ -32,7 +32,7 @@ While `bee start`, `bee login` or `bee run` is running, Bee holds a lock file ne
 `bee run`, `bee start` and `bee doctor` use this file unless you pass `--egress-config PATH`. If there is neither, Bee stays online but supplies nothing and prints `BEE-SETUP-NEEDED`.
 
 :::tip
-You rarely need to edit this file. Running `bee setup` again is safe: it rewrites the file with the platforms you choose this time, and keeps your `connect_proxy`, `claude.refresh` and `claude.config_dir` settings. For Google, run `bee antigravity-login` before `bee setup`, so that setup finds the account.
+You rarely need to edit this file. Running `bee setup` again is safe: it rewrites the file with the platforms you choose this time, and keeps your `connect_proxy`, `claude.refresh` and `claude.config_dir` settings, and any entries you added by hand, such as official API keys, with the targets they need. For Google, run `bee antigravity-login` before `bee setup`, so that setup finds the account.
 :::
 
 ### Example
