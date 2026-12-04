@@ -98,7 +98,11 @@ Bee can't read a valid sign-in for the account: the login expired, you signed ou
 - **Claude:** run `claude` and sign in with `/login`, using the account you supply. On macOS, unlock the Keychain if it is locked, and allow Bee when macOS asks to use it.
 - **Google:** run `bee antigravity-login` and sign in with the Google account you supply.
 
-Keep `bee run` going: it picks up the new sign-in by itself within a few seconds. To stop Claude logins from expiring on a machine that supplies around the clock, see [Keep your logins valid](./operations.mdx#keep-your-logins-valid).
+Keep `bee run` going: it picks up the new sign-in by itself within a few seconds.
+
+If Bee says no account is registered for the platform, run `bee setup`, choose the platform, sign in as above and restart `bee run`. If it is set up and signed in and the status stays, the marketplace may not offer that platform yet: email [hello@tokhive.ai](mailto:hello@tokhive.ai).
+
+To stop Claude logins from expiring on a machine that supplies around the clock, see [Keep your logins valid](./operations.mdx#keep-your-logins-valid).
 
 ### Rejected
 
@@ -128,7 +132,7 @@ Another Provider has already registered this subscription account, and an accoun
 
 Google refused the account's requests and asked its owner to act. The console shows a **Verify** or **Appeal** link, and `bee status` prints it.
 
-1. **Verify:** open the link while signed in to that Google account and complete Google's check. **Appeal:** Google has suspended Antigravity for the account; open the link and follow Google's appeal. Until Google lifts it, the account can't supply.
+1. **Verify:** open the link while signed in to that Google account and complete Google's check. **Appeal:** Google has suspended Antigravity for the account; open the link and follow Google's appeal. Until Google lifts it, the account can't supply. If Google gave no link, sign in to that Google account in a browser and do what Google asks there.
 2. If Google signed you out, run `bee antigravity-login` again afterwards.
 
 ### Unsupported
