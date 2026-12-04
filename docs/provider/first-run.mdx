@@ -86,11 +86,11 @@ Bee:     bee v0.0.10 darwin/arm64
 Hive:    https://console.tokhive.ai
 Device:  My MacBook, paired to you@example.com
 Supply:  openai, claude (egress.json)
-  openai  taking new work
-  claude  not taking work: account quota exhausted
+  openai     Ready: Taking new work.
+  claude     Exhausted: The subscription quota is used up; supply resumes when it resets. Resets Dec 4 16:00.
 ```
 
-The reasons are explained in [Troubleshooting](./troubleshooting.mdx#why-an-account-is-not-taking-work).
+Each account shows one status. When there is something to do, `bee status` lists the steps under it. Every status is explained in [Account Status](./account-status.mdx).
 
 :::note[Online is not the same as taking work]
 The console shows the device as online as soon as Bee is connected. Whether an account takes work also depends on its authorization, models, quota and the plan settings in Hive. `bee status` tells you which.

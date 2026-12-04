@@ -1,0 +1,157 @@
+---
+sidebar_position: 4.8
+title: Account Status
+---
+
+# Account Status
+
+Each subscription account you supply has one status. The **Bee Device** page shows it in the **Status** column, and `bee status` prints it for each account:
+
+```text
+Supply:  openai, claude (egress.json)
+  openai     Ready: Taking new work.
+  claude     Expired: Bee can't read a valid Claude Code sign-in.
+             1. Run `claude` as the user that runs Bee and sign in with `/login`, using the account you supply. ...
+             2. Keep `bee run` going: it picks up the new sign-in by itself within a few seconds.
+             More: https://docs.tokhive.ai/provider/account-status#expired
+```
+
+Several things can stop an account at once. The status is the one to deal with first: something you or the administrator must fix comes before something that clears by itself, and a cause comes before what follows from it. When an account is paused and its sign-in has also expired, it shows **Expired**; once you sign in again it shows **Paused** until you resume it.
+
+On the **Bee Device** page, the info button next to a status shows the steps below and every reason Hive reported. The reasons are listed by code in [Why an account is not taking work](./troubleshooting.mdx#why-an-account-is-not-taking-work).
+
+A platform appears only once Bee has sent Hive an account for it. If you never signed in to Codex, for example, the page shows no OpenAI row.
+
+## Statuses at a glance
+
+| Status | What it means | Who acts |
+| --- | --- | --- |
+| [Ready](#ready) | Taking new work. | Nobody |
+| [Busy](#busy) | Running as many requests as the plan allows. | Nobody |
+| [Exhausted](#exhausted) | The subscription quota is used up until it resets. | Nobody; it clears by itself |
+| [Throttled](#throttled) | The upstream is rate limiting the account. | Nobody; it clears by itself |
+| [Syncing](#syncing) | Bee hasn't finished reporting the account to Hive. | Usually nobody |
+| [Replacing](#replacing) | This device is being replaced. | You, by running the new Bee |
+| [Paused](#paused) | You paused supply on the account. | You |
+| [Offline](#offline) | Hive can't reach this Bee. | You |
+| [Expired](#expired) | Bee can't read a valid sign-in. | You |
+| [Rejected](#rejected) | The upstream rejected the account's sign-in. | You |
+| [Unconfirmed](#unconfirmed) | The sign-in switched to a different account. | You |
+| [Claimed](#claimed) | Another Provider has registered the account. | You |
+| [Unverified](#unverified) | Google asks you to verify the account. | You |
+| [Unsupported](#unsupported) | The plan has none of the models the marketplace sells. | You |
+| [Pending](#pending) | The marketplace hasn't enabled supply for the account yet. | Administrator |
+| [Suspended](#suspended) | An administrator has suspended the account's supply. | Administrator |
+
+## Statuses that clear by themselves
+
+### Ready
+
+The account is taking new work. Nothing to do.
+
+### Busy
+
+The account is running as many requests at once as the marketplace allows for its plan. New work arrives as running requests finish. Nothing to do.
+
+### Exhausted
+
+A quota window of the subscription, such as the five-hour or weekly window, is 100% used. Supply resumes when it resets; the console and `bee status` show when. Supplied work uses the same quota you use yourself; see [Before You Supply](./before-you-supply.mdx).
+
+### Throttled
+
+The upstream is rate limiting the account. Supply resumes after the cooldown. Nothing to do.
+
+### Syncing
+
+Bee hasn't finished reporting the account to Hive: either its sign-in, or its models and quota. This happens for a few minutes after Bee starts or an account changes.
+
+1. Keep `bee run` going. A report usually arrives within a few minutes.
+2. If **Syncing** lasts longer than 10 minutes, sign in again as described under [Expired](#expired).
+
+## Statuses you resolve
+
+### Paused
+
+You paused supply on this account with `bee pause`. A paused account takes no new work and earns nothing.
+
+1. Run `bee resume --platform PLATFORM` (`openai`, `claude` or `google`) when you want it to take work again.
+
+### Offline
+
+Hive can't reach this Bee, so none of its accounts take work.
+
+1. Start Bee with `bee start`, or restart the Bee service if you installed one. See [Operations](./operations.mdx).
+2. Check that the machine is online and can reach Hive.
+3. If it still doesn't connect, run `bee doctor` and follow what it reports.
+
+### Replacing
+
+You paired a new device, and this one is finishing the work it already has before the new one takes over.
+
+1. Keep the new Bee running. It takes over once this one has finished.
+
+### Expired
+
+Bee can't read a valid sign-in for the account: the login expired, you signed out, or Bee can't reach where the official client keeps it. Sign in again as **the same system user that runs Bee**:
+
+- **OpenAI:** run `codex login` and sign in with the account you supply.
+- **Claude:** run `claude` and sign in with `/login`, using the account you supply. On macOS, unlock the Keychain if it is locked, and allow Bee when macOS asks to use it.
+- **Google:** run `bee antigravity-login` and sign in with the Google account you supply.
+
+Keep `bee run` going: it picks up the new sign-in by itself within a few seconds. To stop Claude logins from expiring on a machine that supplies around the clock, see [Keep your logins valid](./operations.mdx#keep-your-logins-valid).
+
+### Rejected
+
+The upstream (OpenAI, Anthropic or Google) no longer accepts the account's sign-in.
+
+1. Sign in again as described under [Expired](#expired).
+2. If the upstream has disabled the account or its plan, it can't supply: sign in with another account. For Google, this includes an account for which Google has disabled Antigravity (`BEE-ANTIGRAVITY-DISABLED`).
+
+### Unconfirmed
+
+The official client is now signed in to a different account than the one you registered. Bee doesn't switch accounts without your confirmation.
+
+1. Run `bee account-status --platform PLATFORM` to see the account it switched to.
+2. If that is the account you mean to supply, run `bee confirm-account --platform PLATFORM --account-fingerprint FP` with the full fingerprint shown.
+3. If not, sign back in to the official client with the original account.
+
+See also [I switched accounts](./troubleshooting.mdx#i-switched-accounts-in-the-official-client).
+
+### Claimed
+
+Another Provider has already registered this subscription account, and an account supplies for one Provider only.
+
+1. Sign in to the official client with an account no other Provider supplies, then confirm it with `bee account-status --platform PLATFORM` and `bee confirm-account` if Bee asks.
+2. Or ask the Provider who registered the account to switch to a different one. Bee retries by itself once the account is free. Pausing or disconnecting a Bee does not free an account.
+
+### Unverified
+
+Google refused the account's requests and asked its owner to act. The console shows a **Verify** or **Appeal** link, and `bee status` prints it.
+
+1. **Verify:** open the link while signed in to that Google account and complete Google's check. **Appeal:** Google has suspended Antigravity for the account; open the link and follow Google's appeal. Until Google lifts it, the account can't supply.
+2. If Google signed you out, run `bee antigravity-login` again afterwards.
+
+### Unsupported
+
+The account's plan includes none of the models the marketplace sells.
+
+1. Check the account's plan in the official client.
+2. Switch to a plan the marketplace supports; see [Which subscriptions can be supplied](./before-you-supply.mdx#which-subscriptions-can-be-supplied). If your plan should qualify, email [hello@tokhive.ai](mailto:hello@tokhive.ai).
+
+## Statuses the administrator resolves
+
+### Pending
+
+The marketplace hasn't enabled supply for this account yet: the platform isn't on sale, supply isn't enabled for your account or device, or the administrator hasn't set a concurrency limit for the account's plan.
+
+There is nothing to do on your side. To ask about it, email [hello@tokhive.ai](mailto:hello@tokhive.ai).
+
+### Suspended
+
+An administrator has suspended supply from you, or from this platform. Work already running finishes and is paid, and your earnings are not frozen. See [Before You Supply](./before-you-supply.mdx).
+
+To ask about the suspension, email [hello@tokhive.ai](mailto:hello@tokhive.ai).
+
+### Blocked
+
+A reason this version of Bee or the console doesn't know yet. The status shows Hive's own explanation and fix. [Update Bee](./install.mdx) to get a status for it.
