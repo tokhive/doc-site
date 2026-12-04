@@ -97,7 +97,7 @@ Environment variables the service needs, such as a proxy, go in `sudo systemctl 
 
 ## Keep your logins valid
 
-Bee supplies the login of the official client. When that login expires and nobody renews it, the account stops taking work and shows `codex_source_unavailable` or `claude_source_unavailable`.
+Bee supplies the login of the official client. When that login expires and nobody renews it, the account stops taking work and shows [Expired](./account-status.mdx#expired) (reason `codex_source_unavailable` or `claude_source_unavailable`).
 
 - **Codex.** Codex keeps its login in `auth.json` by default, and Bee renews it there by itself. If you configured Codex to keep it in the macOS Keychain (`cli_auth_credentials_store = "keyring"`), Bee can read it but not renew it. Use Codex from time to time, or switch it back to `"file"` and sign in again.
 - **Claude.** By default, Bee only uses tokens that Claude Code has renewed itself. **If you don't use Claude Code regularly, the Claude account stops when its token expires.** On a machine that supplies around the clock, let Bee renew the token: set `"refresh": true` in the `claude` section of `egress.json` (see [Configuration](./configuration.mdx#claude)). A running Bee picks the change up. If Bee and Claude Code then renew at the same moment, Claude Code may, rarely, ask you to sign in once more.
@@ -114,7 +114,7 @@ Bee does not notify you when it goes offline or an account stops, so look in now
 
 | How often | Check |
 | --- | --- |
-| Daily, or after a restart | `bee status`: each account should say **taking new work**. Or look at the **Bee Device** page. |
+| Daily, or after a restart | `bee status`: each account should be **Ready** (see [Account Status](./account-status.mdx)). Or look at the **Bee Device** page. |
 | Weekly | The ledger on the **Earnings** page, and your price on **My Quote**. |
 | After an OS, client or network change | `bee doctor`, which checks everything in order and suggests fixes. |
 
