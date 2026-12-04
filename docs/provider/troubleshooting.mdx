@@ -53,15 +53,13 @@ A binary downloaded through a browser is quarantined. Run `xattr -d com.apple.qu
 - **Google:** no official client is read. Run `bee antigravity-login` as the user that runs Bee, then `bee setup` again. Error: `BEE-ANTIGRAVITY-SOURCE`.
 - Running from a script or without a terminal: add `--yes` (`BEE-SETUP-NO-ANSWER`).
 
-You can check what Bee sees without contacting Hive:
+To see the sign-in Bee reads for a platform, and whether it is the account Hive knows, run:
 
 ```sh
-bee codex-status
-bee claude-status
-bee antigravity-status
+bee account-status --platform openai   # or claude, google
 ```
 
-`bee antigravity-status --verify` also asks Google which account and tier the sign-in belongs to.
+It reads the sign-in locally; add `--verify` to also check it with the upstream. It works before pairing too, and then reports only that Hive can't be asked.
 
 ### Bee is online, but an account doesn't take work
 
@@ -88,11 +86,21 @@ bee account-status --platform claude
 bee confirm-account --platform claude --account-fingerprint <full fingerprint>
 ```
 
+`bee account-status` shows whether the account signed in here is the pending one and prints the `bee confirm-account` command with its fingerprint. For Claude, add `--verify` so it can compare the accounts.
+
 For Google, the account changes when you run `bee antigravity-login` with a different Google account; confirm it the same way with `--platform google`.
 
 ### The official client asks me to sign in again
 
 When Bee and the official client use the same account, a refresh of the login on both sides at the same moment can, rarely, sign the official client out. Sign in again; Bee picks up the new login automatically and work already settled is not affected.
+
+### "a Bee process is already running with this configuration"
+
+Another Bee uses the same device configuration: the background service, or `bee run` or `bee start` in another terminal. Only one may run at a time. `bee status` shows what the running Bee is doing; on Linux, `sudo systemctl status tokhive-bee` shows the service.
+
+- To apply new settings, such as a new `bee setup` choice, restart the running Bee instead of starting a second one: `sudo systemctl restart tokhive-bee` for the service.
+- To run Bee yourself instead, stop the other one first: `sudo systemctl stop tokhive-bee`, or Ctrl-C in its terminal.
+- The Linux installer offers to stop a Bee you started by hand and move it to the background service.
 
 ### `BEE-DEVICE-REPLACED`
 
