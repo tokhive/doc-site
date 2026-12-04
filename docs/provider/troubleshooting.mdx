@@ -88,7 +88,7 @@ bee confirm-account --platform claude --account-fingerprint <full fingerprint>
 
 `bee account-status` shows whether the account signed in here is the pending one and prints the `bee confirm-account` command with its fingerprint. For Claude, add `--verify` so it can compare the accounts.
 
-For Google, the account changes when you run `bee antigravity-login` with a different Google account; confirm it the same way with `--platform google`.
+For Google, the account changes when you run `bee antigravity-login` with a different Google account; confirm it the same way with `--platform google`. Bee keeps its own Google sign-in and never reads the one in the Antigravity app or Antigravity CLI (`agy`), so switching accounts there doesn't change the account Bee supplies, and Bee reports no change. Run `bee antigravity-login` with the new account as well.
 
 ### The official client asks me to sign in again
 
