@@ -107,6 +107,20 @@ It fails when Hive can't be asked (for example before pairing) or when a check y
 
 Accepts a new account after you switched accounts in the official client. `bee account-status` prints this command with the full fingerprint filled in.
 
+### `bee remove-account --platform PLATFORM`
+
+Stops supplying the account on one platform and releases it in Hive, so another Provider, or another Bee of yours, can register it. Pausing or disconnecting Bee doesn't release an account; this command does.
+
+- Stop Bee first. A running Bee would register the account again, so the command refuses while one is running.
+- It shows the account Hive holds for this device and asks before removing it.
+- Hive forgets the account, and Bee removes the platform and its upstream hosts from `egress.json`, so the next start doesn't register it again. Hosts an official API key also uses stay.
+- If the desktop app lists the account, it's removed from that list too, along with any sign-in copy the app imported or signed in for it. The official clients' sign-ins aren't touched. To supply the account again, run `bee setup`.
+
+| Option | What it does |
+| --- | --- |
+| `--yes` | Remove without asking. Needed when there is no terminal to ask in. |
+| `--egress-config PATH` | Remove the platform from this egress file instead of the default one. |
+
 :::note
 `bee codex-status`, `bee claude-status` and `bee antigravity-status` still work and print one platform's local sign-in as JSON, for scripts written against them. Use `bee account-status` instead.
 :::

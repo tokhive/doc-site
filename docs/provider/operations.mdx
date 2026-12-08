@@ -126,6 +126,7 @@ For your own monitoring, `BEE_METRICS_ADDR=127.0.0.1:9464` makes Bee serve Prome
 | --- | --- |
 | Use your quota yourself for a while | `bee pause --platform openai` (or `claude`), later `bee resume --platform openai`. |
 | Add or remove a platform | Stop Bee, run `bee setup`, start Bee again. |
+| Release an account so another Bee can supply it | Stop Bee, run `bee remove-account --platform PLATFORM`, start Bee again. |
 | Supply a different account | Sign in to it in the official client, then `bee confirm-account`. See [I switched accounts](./troubleshooting.mdx#i-switched-accounts-in-the-official-client). |
 | Move to another machine | Install Bee there and run `bee start`; confirm that it replaces the old device. See [Moving to another machine](./first-run.mdx#moving-to-another-machine). |
 | Use a proxy | `bee setup --connect-proxy http://127.0.0.1:PORT`. See [Network and proxy](./troubleshooting.mdx#network-and-proxy). |
