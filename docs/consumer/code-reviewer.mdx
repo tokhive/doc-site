@@ -29,6 +29,8 @@ When a pull request is opened, updated, reopened or marked ready for review (dra
 
 A review has 30 minutes; a small pull request usually takes 2 to 5.
 
+If the pull request is merged or closed while a review is running, the review stops and posts nothing. What it used until then is still billed, and the stopped review isn't listed in the review history. Reopening the pull request starts a new review.
+
 ## Settings
 
 Settings apply to every repository. Change them on the **Settings** tab and click **Save settings**.
@@ -55,7 +57,7 @@ It is read from the pull request's base branch, so a pull request can't change t
 
 ## Run a review again
 
-Comment `/tokhive review` on the pull request. It works for the pull request's author and anyone with write access to the repository: TokHive reacts 👀 and starts a review. Anyone else gets 😕 and nothing runs.
+Comment `/tokhive review` on the pull request. It works for the pull request's author and anyone with write access to the repository: TokHive reacts 👀 and starts a review. Anyone else gets 😕 and nothing runs. This also works on a pull request that is already merged or closed.
 
 If TokHive replies that the workflow "predates `/tokhive review`", turn the repository off and on again in the console, and merge the pull request that updates the workflow.
 
