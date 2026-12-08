@@ -56,6 +56,7 @@ Your deposit address is permanently yours; you can reuse it for every deposit. E
 | Removed by chain reorganization | The block holding the transfer was dropped by the network. Nothing was credited. |
 | Needs review | TokHive is checking the deposit by hand. Contact us if it stays here. |
 | Needs review · price sources disagree | The two price sources for a CFX deposit differ too much. TokHive checks it and prices it again. |
+| Needs review · no CFX price for its time | The markets have no price for the moment a CFX deposit arrived, an hour later. TokHive checks it. |
 
 If you registered with a referral code, your deposit total decides when you get referral credits and when part of your deposits is locked. The **Deposit** dialog shows both before you send; see [Referrals](./referrals.mdx). Bonuses and locks are listed on the **Bonuses** tab of the ledger.
 
@@ -91,7 +92,7 @@ A CFX deposit is priced at the time of the block that holds it, not when it is c
 
 - The price is the volume-weighted average CFX/USDT price on Binance over five minutes: the minute of the block and the two minutes on each side.
 - TokHive checks it against CoinGecko's price for the same moment. If the two differ by more than 3%, the deposit shows **Needs review · price sources disagree** until TokHive has checked it.
-- The price can only be read once those five minutes are over, so a CFX deposit usually waits a few minutes after its confirmations. If the markets can't be reached, it shows **Waiting for the CFX price** and is priced at its block time once they can.
+- The price can only be read once those five minutes are over, so a CFX deposit usually waits a few minutes after its confirmations. If the markets can't be reached, it shows **Waiting for the CFX price** and is priced at its block time once they can. If the markets still have no price for that moment an hour later, for example during exchange maintenance, it shows **Needs review · no CFX price for its time** until TokHive has checked it.
 - There is no spread, deposit fee or minimum. You pay the network's gas.
 
 Each CFX deposit in the ledger shows the price it was credited at.
