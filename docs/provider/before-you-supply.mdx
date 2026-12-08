@@ -97,6 +97,7 @@ Claude's **fast mode** is billed to extra usage from the first token. TokHive ne
 | Stop supplying for now | Stop Bee. Hive stops sending work immediately, and there is no penalty. |
 | Stop supplying for good | Stop Bee and [uninstall it](./install.mdx#uninstall). Without a running Bee, the token it sealed can't be used, and it lapses when the access token expires. |
 | Supply a different account | Sign in to it in the official client (for Google, run `bee antigravity-login` again) and confirm the change with `bee confirm-account`. See [I switched accounts](./troubleshooting.mdx#i-switched-accounts-in-the-official-client). |
+| Free an account for another Provider or another of your Bees | Stop Bee and run `bee remove-account --platform PLATFORM`. Stopping or uninstalling Bee alone keeps the account registered to you. |
 
 The pairing itself stays on your TokHive account after you stop. You don't need to remove it, and a paired Bee that is not running takes no work. To delete your TokHive account and its data, email [hello@tokhive.ai](mailto:hello@tokhive.ai).
 
