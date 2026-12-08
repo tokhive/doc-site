@@ -114,7 +114,7 @@ Stops supplying the account on one platform and releases it in Hive, so another 
 - Stop Bee first. A running Bee would register the account again, so the command refuses while one is running.
 - It shows the account Hive holds for this device and asks before removing it.
 - Hive forgets the account, and Bee removes the platform and its upstream hosts from `egress.json`, so the next start doesn't register it again. Hosts an official API key also uses stay.
-- Your sign-ins aren't touched. To supply the account again, run `bee setup`.
+- If the desktop app lists the account, it's removed from that list too, along with any sign-in copy the app imported or signed in for it. The official clients' sign-ins aren't touched. To supply the account again, run `bee setup`.
 
 | Option | What it does |
 | --- | --- |
