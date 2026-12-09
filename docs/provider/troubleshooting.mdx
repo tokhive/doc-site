@@ -50,7 +50,7 @@ A binary downloaded through a browser is quarantined. Run `xattr -d com.apple.qu
 - **OpenAI:** sign in with `codex login`. If your Codex directory is not `~/.codex`, pass `--codex-home` or set `CODEX_HOME`. Error: `BEE-SETUP-CODEX-NOT-FOUND`.
 - **Claude on macOS:** sign in with `claude`. When Bee first reads the Keychain, macOS may ask for permission; allow it. If the Keychain is locked, unlock it.
 - **Claude on Linux:** sign in with `claude` so that `~/.claude/.credentials.json` exists (or `$CLAUDE_CONFIG_DIR/.credentials.json`). It must be a regular file, not a symbolic link, and readable by the user running Bee.
-- **Google:** no official client is read. Run `bee antigravity-login` as the user that runs Bee, then `bee setup` again. Error: `BEE-ANTIGRAVITY-SOURCE`.
+- **Google:** no official client is read. Run `bee antigravity-login` as the user that runs Bee. It adds Google to supply by itself; restart a running Bee. Error: `BEE-ANTIGRAVITY-SOURCE`.
 - Running from a script or without a terminal: add `--yes` (`BEE-SETUP-NO-ANSWER`).
 
 To see the sign-in Bee reads for a platform, and whether it is the account Hive knows, run:
@@ -88,7 +88,7 @@ bee confirm-account --platform claude --account-fingerprint <full fingerprint>
 
 `bee account-status` shows whether the account signed in here is the pending one and prints the `bee confirm-account` command with its fingerprint. For Claude, add `--verify` so it can compare the accounts.
 
-For Google, the account changes when you run `bee antigravity-login` with a different Google account; confirm it the same way with `--platform google`. Bee keeps its own Google sign-in and never reads the one in the Antigravity app or Antigravity CLI (`agy`), so switching accounts there doesn't change the account Bee supplies, and Bee reports no change. Run `bee antigravity-login` with the new account as well.
+For Google, the account changes when you run `bee antigravity-login` with a different Google account and answer yes when it asks to replace the stored one; confirm it the same way with `--platform google`. Bee keeps its own Google sign-in and never reads the one in the Antigravity app or Antigravity CLI (`agy`), so switching accounts there doesn't change the account Bee supplies, and Bee reports no change. Run `bee antigravity-login` with the new account as well.
 
 ### The official client asks me to sign in again
 
@@ -186,7 +186,7 @@ These are the reasons Hive gives. `bee status` and the **Bee Device** page reduc
 | `BEE-ANTIGRAVITY-SOURCE` | Bee has no Google sign-in it can use: none is stored, or the file is unreadable, open to other users, a symbolic link or incomplete. Run `bee antigravity-login`. |
 | `BEE-ANTIGRAVITY-SIGNIN` | Google refused to renew the sign-in: access was removed, the password changed, or it went unused too long. Run `bee antigravity-login`; a running Bee picks it up. |
 | `BEE-ANTIGRAVITY-EXPIRED` | The access token ran out. A warning while a refresh token is stored, because Hive schedules the renewal while Bee is connected. If supply doesn't recover, run `bee antigravity-login`. |
-| `BEE-ANTIGRAVITY-LOGIN` | `bee antigravity-login` didn't finish; the message says where it stopped. Run it again. With `--no-browser`, or when port 51121 is taken, paste the whole address the browser was sent to. |
+| `BEE-ANTIGRAVITY-LOGIN` | `bee antigravity-login` didn't finish; the message says where it stopped. Run it again. When the browser runs on another device, with `--no-browser`, or when port 51121 is taken, paste the whole address the browser was sent to. |
 | `BEE-ANTIGRAVITY-STORE` | The sign-in succeeded but couldn't be saved. The device configuration's directory must belong to you, and `accounts/antigravity` in it must be a real directory, not a link. |
 | `BEE-ANTIGRAVITY-TIER` | Google reports a tier Bee doesn't supply. Bee supplies the free tier, Google AI Pro and Google AI Ultra of a personal Google account. |
 | `BEE-ANTIGRAVITY-INELIGIBLE` | Google lists the account as not eligible for Antigravity, for example because of its region or account type. It can't supply. |
