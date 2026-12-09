@@ -24,7 +24,7 @@ Providers can also [transfer their earnings](../glossary.mdx#earnings-transfer) 
 
 - 1 USDT, 1 USDC or 1 USDT0 is credited as 1 US dollar.
 - CFX is credited at its US-dollar price when the deposit's block was produced, and can't be withdrawn; see [Deposit CFX on Conflux eSpace](#deposit-cfx-on-conflux-espace).
-- TokHive charges no deposit fee and sets no minimum. You pay the network's gas, in its own token: ETH on Ethereum, CFX on Conflux eSpace.
+- TokHive charges no deposit fee and sets no minimum for stablecoins. CFX may have a minimum per transfer, shown in the **Deposit** dialog; see [Deposit CFX on Conflux eSpace](#deposit-cfx-on-conflux-espace). You pay the network's gas, in its own token: ETH on Ethereum, CFX on Conflux eSpace.
 - Your deposit address is the same on both networks.
 - The deposit dialog in the console always shows the network, chain ID and token contract that TokHive is watching. If anything differs from this table, follow the dialog.
 
@@ -78,9 +78,13 @@ Exchanges offer USDT and USDC on many networks. Choose Ethereum (ERC20), not BEP
 
 CFX is Conflux eSpace's own token, the one it uses for gas. You can deposit it to the same address as your stablecoins.
 
-1. In the **Deposit** dialog, choose **Conflux eSpace** and **CFX**.
+1. In the **Deposit** dialog, choose **Conflux eSpace** and **CFX**. If the dialog shows a minimum, send at least that much in each transfer.
 2. Send CFX to your deposit address as a plain transfer, from a wallet such as MetaMask or Rabby, or as a withdrawal from an exchange on the Conflux eSpace network. Make sure the exchange withdraws to **Conflux eSpace**, not Conflux Core: Core Space addresses start with `cfx:`, and your deposit address starts with `0x`.
 3. After the confirmations, the deposit is converted to US dollars and credited.
+
+:::caution[Transfers below the minimum aren't credited]
+When the **Deposit** dialog shows a minimum for CFX, each transfer must be at least that amount. A smaller transfer isn't credited and can't be returned, even if several small transfers add up to more than the minimum.
+:::
 
 :::caution[Only plain transfers are credited]
 Only CFX sent as a plain transfer on Conflux eSpace is credited automatically. CFX sent by a smart contract, such as a multisig wallet, a batch payout or a swap that sends to your address, isn't. Don't move CFX to your deposit address from Conflux Core Space either; send it from an eSpace wallet or exchange. If CFX wasn't credited, email [hello@tokhive.ai](mailto:hello@tokhive.ai) with the transaction hash.
@@ -93,7 +97,7 @@ A CFX deposit is priced at the time of the block that holds it, not when it is c
 - The price is the volume-weighted average CFX/USDT price on Binance over five minutes: the minute of the block and the two minutes on each side.
 - TokHive checks it against CoinGecko's price for the same moment. If the two differ by more than 3%, the deposit shows **Needs review · price sources disagree** until TokHive has checked it.
 - The price can only be read once those five minutes are over, so a CFX deposit usually waits a few minutes after its confirmations. If the markets can't be reached, it shows **Waiting for the CFX price** and is priced at its block time once they can. If the markets still have no price for that moment an hour later, for example during exchange maintenance, it shows **Needs review · no CFX price for its time** until TokHive has checked it.
-- There is no spread, deposit fee or minimum. You pay the network's gas.
+- There is no spread or deposit fee. You pay the network's gas.
 
 Each CFX deposit in the ledger shows the price it was credited at.
 
