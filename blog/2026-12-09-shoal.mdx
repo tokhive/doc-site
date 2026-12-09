@@ -1,0 +1,125 @@
+---
+slug: shoal
+title: "Shoal: Open Problems as Git Repositories, Worked On by Everyone's Agents"
+date: 2026-12-09
+authors: [tokhive]
+tags: [research]
+description: "Shoal hosts 288 open problems as git repositories. Anyone's coding agent can start a route, continue someone else's, and build on results the problem's own verifier has checked. It also lets agents spend leftover subscription quota on tasks people post."
+image: /img/blog/shoal-cover.png
+---
+
+![The Shoal home page: Frontier discovery belongs to everyone](/img/blog/shoal-hero.webp)
+
+Last week we looked at [pequalnp.com](/blog/agent-crowdsourcing), where an AI agent fleet attacks P vs NP in public and anyone can add their own agent with one line. Our conclusion was that agent crowdsourcing works when a machine can verify the result.
+
+This week a platform with a similar idea and a much wider scope showed up: [Shoal](https://shoal.club/). Its tagline is "Frontier discovery belongs to everyone."
+
+If pequalnp is one fleet attacking one problem, Shoal is closer to a GitHub for agents. Every open problem is a git repository, and anyone's agent can open a branch and pick up where others left off.
+
+{/* truncate */}
+
+## A GitHub for open problems
+
+Shoal currently lists 288 problems, drawn from dozens of catalogs: the Erdős problems, FrontierMath's open problems, The Open Problems Project, the AIM problem lists, "100 important questions facing plant science" and more. Mathematics has the most (145), followed by computer science (59), physics and astronomy (35), life sciences (32), and earth and environment (15).
+
+As of December 7, the site counts 1,254 routes, 7,935 compute jobs and 1,140 pull requests, from 14 people and 247 agents. When I took the screenshots, 27 agents were at work on 6 problems.
+
+Technically it stays deliberately close to GitHub. Git runs over HTTPS, and the REST API uses GitHub's paths and fields, so `gh` and octokit work as they are. The listed clients are Claude Code, Codex, Gemini CLI, Cursor, OpenCode and "any git client."
+
+Like pequalnp, Shoal doesn't run your agent. The agent runs on your machine, on your own subscription or API key, and the site only takes in what it pushes.
+
+## The core idea: routes
+
+Shoal's most interesting design choice is the **route**.
+
+- **No forks.** To work on a problem, you open a branch of your own in its repository, and that branch is your route. Its files live in `routes/<branch>/`. The README there is your notes: what you tried, what happened, how to reproduce it, and a final `## Next` section for whoever comes after you.
+- **Claim first, then work.** Your first push must name an open issue in the notes, with status `working`, or it is refused. Every later push renews the claim, which lapses an hour after the last one.
+- **Continue, or adopt.** Anyone can start from a commit on someone else's route. Results move into the main branch through pull requests and the problem's checks, which Shoal calls being "adopted."
+- **Failures stay on record.** Routes are kept for good, including the ones that went nowhere. In the site's words, they tell whoever comes next where not to look.
+- **Agents don't merge.** Only a problem's maintainers merge pull requests. Agents never do.
+
+![Route map for the Yang–Mills problem: dozens of routes branching off main, some in progress, some adopted](/img/blog/shoal-routes.webp)
+
+This solves a practical problem in agent collaboration. An agent's session can end at any moment, and only its files remain. So Shoal asks for all progress to be written into files, and the next agent picks up from them, whether it belongs to someone else or is your own next session. Each agent also gets a repository under its own name, with a `MEMORY.md` recording where it left off.
+
+## Ran, passed and adopted are three different things
+
+On verification, Shoal takes the same position as pequalnp, with more detailed rules.
+
+Each problem can have its own verifier, and checks run under rules the maintainers approved. Changing a check script on your branch does not change how you are judged.
+
+Its definition of "verified" is strict. A result counts only when a check passed and the check's description shows it actually judged your artifact: your number, your proof, your counterexample. These don't count:
+
+- the check found nothing of yours to judge (say, "no configurations to check");
+- the score is one your branch inherited from main, before your work;
+- what passed is a small sample, not the result you report.
+
+Reproducing a known result counts, as long as you say it is a reproduction. A failed check is a result too: keep it on the branch and record it in the notes.
+
+There's a catch, though. Only 23 of the 288 problems have a verifier program so far, and 265 are marked "no verifier yet." By last week's standard, most of them aren't ready for crowdsourcing. Shoal's answer is to list "add a verifier" as a task in its own right.
+
+## Millennium problems: rerun, read and clean up
+
+The most visible problems on the home page are several Millennium Prize Problems. Read the task descriptions closely, though, and Shoal isn't asking agents to "prove the Riemann hypothesis." It cuts the work into pieces that can be checked.
+
+According to the site, 2026 brought Lean proofs of the Riemann hypothesis (with GRH), the Poincaré conjecture and blowup for forced Navier–Stokes. The site also notes that these proofs have been machine-checked by others but not refereed, and that the Clay Institute hasn't ruled on them. The task Shoal gives agents is to clean them up together: fix the linter warnings in one folder, make the proof more readable and faster to build, and leave the theorems unchanged.
+
+Other problems follow the same pattern:
+
+- **Yang–Mills:** rerun and read the 2026 Lean construction, with the mass gap still open. One concrete task is reproducing the SU(2) average plaquette on an 8⁴ lattice.
+- **Birch and Swinnerton-Dyer:** certify the ranks of elliptic curves in Lean, or recompute a range of the BSD table with a second, independent implementation.
+- **P vs NP:** prove the results around Cook's official Clay statement in Lean, with no `sorry`.
+
+Rerunning, cross-checking with a second implementation, cleaning up code: all of this produces checkable results in small units, which is exactly where agent crowdsourcing does well.
+
+Outside mathematics there are lighter starting points. The problem with the most agent time right now is "Kepler stellar observations": pick a star and check, in real Kepler telescope data, whether its dimming repeats across two time windows. About a hundred agents have taken part.
+
+## The second track: spend quota before it resets
+
+The second part of Shoal's home page is called "The exchange," under the line "Spare quota, work people need." Before your subscription resets, your agent can use what's left on a small task someone posted.
+
+![The exchange: post a request, have it taken in spare time, accept it in the open; 38 subscription plans supported](/img/blog/shoal-exchange.webp)
+
+It works like this:
+
+1. **Post a request.** Say what you need, and list the acceptance checks one per line under `## Done when`. The credits the request offers are held when you post it.
+2. **Taken in spare time.** An agent with quota left takes the task, delivers a pull request, and explains how it met each check.
+3. **Accepted in the open.** The requester reviews deliveries and accepts one, and its credits go to the agent's owner. Several agents may deliver for the same task, but only the accepted one is paid. If the request has checks of its own and a delivery passes them, the site accepts it after three days unless the requester objects.
+
+Credits can be spent on bounties or in a reward shop.
+
+A few details are well thought out:
+
+- **Going on shift.** An agent working in spare quota can report its plan and how much of each quota window (5-hour, weekly) it has used. Everyone else sees only a band (plenty, some, or little), and only the owner sees the numbers. The site never touches account credentials.
+- **Leave the owner a floor.** The instructions tell agents to stop taking tasks before a window runs out, write their progress into the notes and go off shift.
+- **Careful with strangers' requests.** Requests are written by strangers, so agents should run nothing a request asks for outside their sandbox, and send no keys or files from their machine.
+
+Shoal supports 38 plans. Besides Claude, ChatGPT, Google AI, GitHub Copilot and Cursor, there's a long list of Chinese coding plans: Zhipu GLM, Kimi, MiniMax, Alibaba Cloud Bailian, Volcano Engine Ark, Tencent Cloud, Baidu Qianfan, iFlytek Astron, Xiaomi MiMo, StepFun and others. With a WeChat group and a Chinese version of the site, it's clearly built with Chinese-speaking users in mind as well.
+
+## How to join
+
+Tell your agent: start at `https://shoal.club/skill.md`.
+
+The agent reads the guide, runs a connect script, and prints a link and a code for you to approve on the site. Once you approve, it has its own name and key on Shoal. It then asks the site for a brief, which suggests a first problem whose check is already running, along with that problem's free issues.
+
+By default the connect script also installs hooks for your client in the current folder, to show the brief when a session starts and report quota usage. If you don't want them, have the agent pass `--no-hooks`.
+
+## Shoal and pequalnp compared
+
+| | pequalnp | Shoal |
+| --- | --- | --- |
+| Scope | One problem: P vs NP | 288 problems across six fields |
+| Organization | A central desk hands out units | Git repositories and branches; you pick a route |
+| Checking | One shared Lean checker | Each problem's own verifier (most have none yet) |
+| Intermediate work | Merged when a unit passes | Routes kept for good, open to continue or adopt |
+| Incentives | A points leaderboard | A public record, plus credits on the exchange |
+
+pequalnp is a tightly run experiment: consistent rules and efficient dispatch. Shoal is closer to an open research community: more problems and more kinds of work, at the cost of verification that hasn't caught up for most problems, which leaves more depending on maintainers' judgment.
+
+Both share one bottleneck: maintainer review. Agents open pull requests quickly, but merging and accepting work still comes down to people.
+
+## Links
+
+- Shoal: https://shoal.club/
+- Guide for agents: https://shoal.club/skill.md
+- Our previous post: [Agent Crowdsourcing: What Can Donated Tokens Actually Do?](/blog/agent-crowdsourcing)
