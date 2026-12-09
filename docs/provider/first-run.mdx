@@ -23,7 +23,7 @@ Sign in on this machine, **as the same system user that will run Bee**, to the c
 
 On a Linux server without a browser, both clients offer a sign-in flow you can complete from another device.
 
-For Google, no official client keeps the Antigravity sign-in where Bee could read it, so Bee signs in itself. `bee antigravity-login` opens Google's sign-in page in a browser and waits for it on `localhost:51121`. Bee then stores the sign-in in `accounts/antigravity/credentials.json` beside the device configuration, readable only by you. On a machine without a browser, or when that port is taken, add `--no-browser`: open the printed address on any device, sign in, and paste back the whole address the browser is sent to. Read [Before You Supply](./before-you-supply.mdx#account-risk) first: supplying a Google account can cost it its Antigravity access.
+For Google, no official client keeps the Antigravity sign-in where Bee could read it, so Bee signs in itself. `bee antigravity-login` opens Google's sign-in page in a browser and waits for it on `localhost:51121`. Bee then stores the sign-in in `accounts/antigravity/credentials.json` beside the device configuration, readable only by you. Over SSH or on a machine without a desktop, Bee opens no browser: open the printed address on any device, sign in, and paste back the whole address the browser ends on. Bee also adds the account to supply by itself when it already supplies others. Read [Before You Supply](./before-you-supply.mdx#account-risk) first: supplying a Google account can cost it its Antigravity access.
 
 ## 2. Start Bee
 

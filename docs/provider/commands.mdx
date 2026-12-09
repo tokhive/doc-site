@@ -129,10 +129,14 @@ Stops supplying the account on one platform and releases it in Hive, so another 
 
 ### `bee antigravity-login`
 
-Signs in to the Google account to supply through Antigravity and stores the sign-in for Bee in `accounts/antigravity/credentials.json` beside the device configuration. Run it again to replace the account, or to renew a sign-in that Google ended. A running Bee picks up the new sign-in by itself. This sign-in is separate from the one in the Antigravity app or Antigravity CLI (`agy`): switching accounts there leaves the account Bee supplies unchanged.
+Signs in to the Google account to supply through Antigravity and stores the sign-in for Bee in `accounts/antigravity/credentials.json` beside the device configuration. Run it again to replace the account, or to renew a sign-in that Google ended. A running Bee picks up the new sign-in by itself. Bee keeps one Google account: signing in to a different one asks before replacing the stored account, and answering no changes nothing.
+
+Over SSH or on a machine without a desktop, Bee opens no browser. Open the printed address in a browser on any device and sign in; the browser then ends on an address beginning `http://localhost:51121` that doesn't load there. Paste that whole address into the terminal while Bee waits. If the browser's return reaches the machine, for example through `ssh -L 51121:localhost:51121`, no paste is needed.
+
+Once signed in, Bee adds Google to the [supply configuration](./configuration.mdx) and keeps everything else in it, so you don't need to run `bee setup` again. Restart a running Bee to start supplying the account. On a first run, before `egress.json` exists, `bee start` offers the account with the others. This sign-in is separate from the one in the Antigravity app or Antigravity CLI (`agy`): switching accounts there leaves the account Bee supplies unchanged.
 
 | Option | Meaning |
 | --- | --- |
-| `--no-browser` | Don't open a browser or wait on `localhost:51121`. Open the printed address on any device, sign in, and paste back the whole address the browser is sent to. |
+| `--no-browser` | Don't open a browser or wait on `localhost:51121`: only wait for the pasted address. Open the printed address on any device, sign in, and paste back the whole address the browser is sent to. Bee does this by itself when port 51121 is taken. |
 
 To inspect the stored sign-in, run `bee account-status --platform google`. `--verify` asks Google which account and tier it belongs to, and `--capabilities` reads its Gemini and Claude models and the quota windows of each.
