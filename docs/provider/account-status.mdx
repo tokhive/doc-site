@@ -119,7 +119,7 @@ See also [I switched accounts](./troubleshooting.mdx#i-switched-accounts-in-the-
 
 ### Claimed
 
-Another Provider has already registered this subscription account, and an account supplies for one Provider only.
+Another Provider has already registered this subscription account, and an account supplies for one Provider only. For OpenAI, `bee status` prints the email and fingerprint of the account under the status, so you can tell which sign-in it is.
 
 1. Sign in to the official client with an account no other Provider supplies, then confirm it with `bee account-status --platform PLATFORM` and `bee confirm-account` if Bee asks.
 2. Or ask the Provider who registered the account to release it: they stop their Bee and run `bee remove-account --platform PLATFORM`, or switch to a different account. If it's your own account on another of your Bees, do that there. Bee retries by itself once the account is free. Pausing or disconnecting a Bee does not free an account.
