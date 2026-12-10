@@ -63,6 +63,7 @@ The allowlist of upstream addresses, as `host:port`, that Bee will open connecti
 | OpenAI | `chatgpt.com:443` |
 | Claude | `api.anthropic.com:443` |
 | Google | `cloudcode-pa.googleapis.com:443` and `daily-cloudcode-pa.googleapis.com:443`. Google serves an account with a paid plan from the second and every other account from the first. |
+| OpenAI API keys ([`openai_api`](#openai_api)) | `api.openai.com:443` |
 
 Every configured platform must have its target, or Bee refuses to start with `BEE-CONFIG-TARGET-MISSING`.
 
@@ -99,6 +100,45 @@ Supplies the Google account signed in with `bee antigravity-login`, for example 
 | `capabilities` | `true` enables model and quota reports, which are required for taking work. A report covers the account's Gemini models and the Claude models Antigravity offers, each group with its own quota windows. |
 
 Hive schedules each renewal of the sign-in, and Bee makes it with the refresh token it keeps, which is sent to Google only.
+
+#### `openai_api`
+
+Supplies official OpenAI API keys, from the OpenAI Platform, besides or instead of a ChatGPT subscription. Requests use them when no subscription can take the work. Your quote applies and the platform commission comes out of it; OpenAI bills your account for the calls. `bee setup` doesn't write this entry: add it by hand, with the `api.openai.com:443` target. `bee setup` keeps it as you wrote it.
+
+Save each key in a file of its own that holds only the key, readable by the user running Bee alone (`chmod 600`). Bee reads the files on every synchronization, so replacing a key needs no restart. Keys are never printed.
+
+| Field | Meaning |
+| --- | --- |
+| `key_file` | The absolute path of the file holding one key. |
+| `key_files` | Instead of `key_file`: the absolute paths of 1 to 16 files, each holding a different key. Set one of the two, not both. |
+| `models` | The models to supply, 1 to 512 IDs. Every key supplies the models on this list that its OpenAI project can use and TokHive sells. |
+
+One key:
+
+```json
+"openai_api": {
+  "key_file": "/home/you/.config/bee/openai-api-key",
+  "models": ["gpt-6-astra"]
+}
+```
+
+Several keys:
+
+```json
+"openai_api": {
+  "key_files": [
+    "/home/you/.config/bee/openai-api-key-1",
+    "/home/you/.config/bee/openai-api-key-2"
+  ],
+  "models": ["gpt-6-astra"]
+}
+```
+
+Each key is supplied on its own. On the **Bee Device** page, the **OpenAI API fallback** section lists each key by the first 12 characters of its fingerprint, and you pause it or set its concurrency on its own. A request one key fails can go to another of your keys. `bee status` prints each key's file and fingerprint, then its state.
+
+You can supply up to 32 OpenAI API keys across all your Bees. When you replace the key in a file, the new key starts with default settings, and the old one shows as offline. A key no Bee has reported for 7 days is removed; you can remove an offline key sooner on the **Bee Device** page.
+
+`key_files` needs Bee v0.0.22 or later.
 
 #### `connect_proxy`
 
