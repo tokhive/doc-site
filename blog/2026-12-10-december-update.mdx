@@ -1,0 +1,69 @@
+---
+slug: december-update
+title: "What's New: Bee for macOS, PR Reviews, Gemini and CFX Deposits"
+date: 2026-12-10
+authors: [tokhive]
+tags: [announcements]
+description: "A roundup of what TokHive shipped from late November to December 10: a Bee desktop app for macOS, Code Reviewer for GitHub pull requests, Gemini back on the marketplace, Ethereum and CFX deposits, several OpenAI API keys per Bee, and clearer account statuses."
+---
+
+From late November to December 10, TokHive shipped a desktop app for Bee, pull request reviews, the return of Gemini and new ways to deposit, along with many smaller fixes. Here is the short version.
+
+{/* truncate */}
+
+## New features
+
+### Bee, now a macOS app
+
+Bee used to be a command-line tool. It now also comes as a desktop app for macOS 12 or later, on Apple silicon and Intel. Download `Bee_<version>_aarch64.dmg` or `Bee_<version>_x64.dmg` from the [latest release](https://github.com/tokhive/bee/releases/latest); the app carries Bee inside and updates itself.
+
+- **Add an account in a browser.** Bee can sign in to OpenAI, Claude or Google itself, without installing the official client. If Codex or Claude Code is already signed in on your Mac, the app offers to share that sign-in instead.
+- **See every account at a glance.** One row per account: plan, the quota window closest to running out, status, and a pause or resume button. Open a row to see why it is in that state and how to fix it.
+- **Lives in the menu bar.** Closing the window keeps Bee running. The menu bar icon shows each account's status, and pauses or resumes it in one click.
+- **Notifies you only when you need to act**, such as a sign-in to renew or an account used elsewhere, never for things that clear by themselves, and the same problem at most once a day.
+- **Starts at login**, and can keep your Mac awake while it supplies.
+
+If Bee is already running from the command line or as a service, the app uses that Bee and never stops it. Linux and the command line on macOS keep working as before; see [Install Bee](/provider/install).
+
+### Code Reviewer: model reviews for your GitHub pull requests
+
+In the console, open **Code Reviewer**, install the TokHive GitHub App and turn a repository on. TokHive opens a pull request that adds a workflow file. Once you merge it, every pull request that is opened or updated gets a review from the TokHive bot.
+
+- **Runs in your own GitHub Actions.** The pull request's code is only read, never built or run. Model calls are billed by tokens from your balance, like any other request.
+- **Doesn't flood the thread.** One summary comment lists every finding, most severe first, and each review updates that same comment. Inline comments are added only for new findings.
+- **Yours to tune.** Pick any text model (`gpt-6.2-sol` by default), a style (Strict, Balanced, Lenient or Roast) and focus areas such as security, performance, bugs or test coverage.
+- **Your repository's rules.** Put your team's conventions in a `REVIEW.md` at the root. It is read from the base branch, so a pull request can't change the rules it is reviewed by.
+- **Rerun any time** by commenting `/tokhive review`. Merging or closing a pull request stops its review.
+
+A small pull request usually takes 2 to 5 minutes. See the [Code Reviewer guide](/consumer/code-reviewer).
+
+### Gemini is back
+
+Google supply is live again.
+
+- **Consumers** can call Google's native Gemini API: point the Google Gen AI SDK at `https://api.tokhive.ai/gemini`. Tools that speak only OpenAI's format can reach Gemini models through Chat Completions and Responses. See the [Gemini API](/api/gemini).
+- **Providers** can supply a Google account's spare quota. Run `bee antigravity-login` to sign in. Over SSH or on a machine without a desktop, Bee prints an address you open in a browser on any device.
+
+### More ways to deposit
+
+- **USDT and USDC on Ethereum.** If your stablecoins are already on Ethereum, or your exchange withdraws them as ERC-20, send them straight to your deposit address with no bridge.
+- **CFX on Conflux eSpace.** A CFX deposit is priced at its block's time, from Binance's five-minute volume-weighted price, and checked against CoinGecko. There is no spread or deposit fee. Balance from CFX pays for any model, Claude and Gemini included, but can't be withdrawn.
+
+Your deposit address is the same on every network. Withdrawals are still sent as USDT0 on Conflux eSpace. See [Deposits](/consumer/deposits).
+
+### Several OpenAI API keys from one Bee
+
+Besides ChatGPT subscriptions, Providers can supply official OpenAI API keys. One Bee now takes up to 16 keys, and up to 32 across all your Bees. On the **Bee Device** page you pause each key or set its concurrency on its own, and a request one key fails can go to another of your keys. This needs Bee v0.0.22 or later; see [`openai_api`](/provider/configuration#openai_api).
+
+## Other improvements
+
+- **One clear status per account.** The **Bee Device** page and `bee status` show each account's status, such as Ready, Exhausted, Expired or Claimed, with the steps to fix it. See [Account Status](/provider/account-status).
+- **`bee status` names the OpenAI account** it supplies, with its email and plan, so several machines and accounts are easier to tell apart.
+- **`bee remove-account`** releases an account so another of your Bees, or another Provider, can supply it.
+- **Steadier service.** Google accounts are paced to their plan's requests per minute, Codex requests match the official client more closely, and official API keys share load and retry more smoothly.
+
+## Try it
+
+New accounts get $10 of credits for GPT models after setting up an authenticator app, while bonuses last; see [the sign-up bonus](/blog/signup-bonus). Claude Code and Codex connect by changing the base URL and API key; the [QuickStart](/quickstart) has the details.
+
+Questions or problems? Find us on [Discord](https://discord.gg/nrVU4vSShw), [Telegram](https://t.me/tokhive) or [X](https://x.com/tokhive).
