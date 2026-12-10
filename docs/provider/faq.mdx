@@ -43,7 +43,7 @@ Supplied work counts against the same subscription quota you use yourself, and n
 
 ### Can my account be banned for supplying?
 
-It can. The vendors' consumer terms don't allow sharing an account, and TokHive offers no compensation if an account is restricted. TokHive keeps the risk as low as it can: work leaves from your own IP in the official client's format, stays within your plan's concurrency limit, stops at quota and rate limits, and keeps each conversation on one account. A Google account carries a higher risk: Google forbids using an Antigravity sign-in in third-party software and has disabled Antigravity for accounts doing so. See [Account risk](./before-you-supply.mdx#account-risk).
+It can. The vendors' consumer terms don't allow sharing an account, and TokHive offers no compensation if an account is restricted. TokHive keeps the risk as low as it can: work leaves from your own IP in the official client's format, stays within your plan's concurrency limit (and, for Google, any per-minute limit), stops at quota and rate limits, and keeps each conversation on one account. A Google account carries a higher risk: Google forbids using an Antigravity sign-in in third-party software and has disabled Antigravity for accounts doing so. See [Account risk](./before-you-supply.mdx#account-risk).
 
 ### Does TokHive review what Consumers send through my account?
 
@@ -59,7 +59,7 @@ It can, if the account has paid usage beyond the plan: OpenAI credits, or Claude
 
 ### How many requests run on my account at once?
 
-At most the concurrency limit the marketplace sets for your plan. When it is reached, new requests wait or go to other providers, and `bee status` shows `concurrency_full`.
+At most the concurrency limit the marketplace sets for your plan. When it is reached, new requests wait or go to other providers, and `bee status` shows `concurrency_full`. For a Google plan the marketplace can also limit how many requests each account takes per minute, and a Google account back from a cooldown takes one request at a time until one succeeds.
 
 ### Can I supply a ChatGPT, a Claude and a Google subscription together?
 

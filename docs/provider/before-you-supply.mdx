@@ -15,7 +15,7 @@ This page collects what you should know before you decide to supply a subscripti
 | Claude | Claude Code | Pro, Max, Ultra, Team, Enterprise |
 | Google | None: Bee signs in to Antigravity itself (`bee antigravity-login`) | The free tier, Google AI Pro and Google AI Ultra of a personal Google account |
 
-A plan takes work only when the marketplace has set a concurrency limit for it. Otherwise the account shows `plan_not_configured`. Bee reads the plan from the official client's login, or for Google from the account itself. You can't choose it.
+A plan takes work only when the marketplace has set a concurrency limit for it. Otherwise the account shows `plan_not_configured`. For a Google plan the marketplace can also set how many requests each account takes per minute; without that setting there is no per-minute limit. Bee reads the plan from the official client's login, or for Google from the account itself. You can't choose it.
 
 A Google account supplies the Gemini models through Antigravity, Google's coding agent. It takes only requests that Consumers send from Antigravity CLI. Other Gemini requests go to Providers' Gemini API and Vertex AI keys. When such a request uses Google Search, Google bills each search to the key's owner, and TokHive charges the Consumer for tokens only. Google's terms also limit Search grounding to apps the key's owner runs, so contributing a key means accepting that risk.
 
@@ -30,14 +30,14 @@ OpenAI's and Anthropic's consumer terms don't allow an account to be shared with
 :::warning[Google accounts carry a higher risk]
 Google's Antigravity terms forbid using an Antigravity sign-in in third-party software, which is what Bee does. In November 2026 Google disabled Antigravity for accounts it found doing so. The reports so far say the account's Gemini app and AI Studio kept working, but Antigravity itself stopped. Bee then shows `BEE-ANTIGRAVITY-DISABLED`, and Hive stops sending the account work. Supply a Google account only if you accept losing its Antigravity access.
 
-Antigravity can also use your interactions, which here include Consumers' requests, to improve Google's products, depending on your Google account's settings. Bee asks Google to turn that setting off when it signs in and on each renewal, until Google confirms it. That this takes effect has not yet been checked on a real account, so check the setting yourself.
+Antigravity can also use your interactions, which here include Consumers' requests, to improve Google's products, depending on your Google account's settings. Bee asks Google to turn that setting off when it signs in and on each renewal, until Google confirms it. It does so by saving empty Antigravity user settings, which also replaces any other Antigravity settings stored for the account. That this takes effect has not yet been checked on a real account, so check the setting yourself.
 :::
 
 TokHive is designed to keep that likelihood as low as it can, by making supplied work look and behave like your own use of the official client:
 
 - **Your network.** Every upstream connection leaves from your own IP and your usual network, not from a shared server.
 - **The official client's identity.** Requests are sent in the official client's own format, with its headers and a current release. For OpenAI, that is the Codex version installed on your machine.
-- **Your plan's pace.** An account never runs more requests at once than the concurrency limit set for its plan.
+- **Your plan's pace.** An account never runs more requests at once than the concurrency limit set for its plan. A Google account also takes no more requests per minute than its plan's limit, when the marketplace sets one. After a cooldown, it takes one request at a time until one succeeds.
 - **Stopping at limits.** Bee stops at a fully used quota window. When the upstream rate-limits the account, it stays out of rotation until the time the upstream gives.
 - **One account per conversation.** A conversation stays on the account that started it, rather than jumping between accounts.
 - **Your login stays yours.** Bee doesn't sign in to or out of the official clients. It renews an expiring login only for Codex, for Claude only if you turn on Claude token refresh, and for the Google sign-in it keeps itself. Bee also doesn't switch accounts behind your back: a change of account waits for your confirmation.
