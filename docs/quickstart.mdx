@@ -121,6 +121,19 @@ Merge this into `~/.claude/settings.json` (on Windows, `%USERPROFILE%\.claude\se
 
 Claude Code reads this file in every terminal and editor, so you don't need shell variables. Besides your main model, it uses the `opus`, `sonnet`, `haiku` and `fable` aliases for subagents and background work; point each at a model TokHive offers, or those requests fail with `model_not_found`. The **Setup guides** fill all of these in from the models offered right now.
 
+#### Antigravity CLI
+
+For a step-by-step walkthrough, see [Set Up Antigravity CLI](./consumer/antigravity-cli.mdx).
+
+Save `{"modelProvider": "gemini"}` as `~/.gemini/antigravity-cli/tokhive.json`, then start a session on TokHive:
+
+```sh
+GEMINI_API_KEY="$HIVE_API_KEY" GOOGLE_GEMINI_BASE_URL=https://api.tokhive.ai/gemini \
+  agy --settings ~/.gemini/antigravity-cli/tokhive.json --model gemini-4-neon
+```
+
+Antigravity CLI reads the settings file only when you pass it, so a plain `agy` keeps your Google sign-in. Gemini models are charged to your withdrawable balance, not credits.
+
 #### OpenCode
 
 Merge this into `~/.config/opencode/opencode.json`, keeping your other settings, then run `opencode`:

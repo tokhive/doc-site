@@ -1,0 +1,161 @@
+---
+sidebar_position: 1.65
+title: Set Up Antigravity CLI
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Set Up Antigravity CLI
+
+This guide connects Google's [Antigravity CLI](https://antigravity.google/docs/getting-started?tab=cli) (`agy`) to TokHive, so it runs on TokHive's Gemini models and draws on your TokHive balance. It takes about five minutes.
+
+Antigravity CLI is the one client whose Gemini requests Providers' Google subscription accounts take. Requests from other clients can only go to Providers' Gemini API and Vertex AI keys (see [Who serves the request](../api/gemini.mdx#who-serves-the-request)).
+
+**You need:**
+
+- A TokHive account with at least 0.5 USD of withdrawable balance. Credits can't pay for Gemini models: they are charged to your deposits and transferred earnings (see [Deposits](./deposits.mdx)).
+- A terminal on macOS, Linux or Windows.
+
+You don't need a Google account. TokHive's setup applies only to the sessions you start with it, so a plain `agy` keeps your own Google sign-in.
+
+## 1. Install Antigravity CLI
+
+Skip this step if `agy --version` already works.
+
+<Tabs groupId="os">
+<TabItem value="unix" label="macOS / Linux">
+
+```sh
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+```
+
+</TabItem>
+<TabItem value="windows" label="Windows (PowerShell)">
+
+```powershell
+irm https://antigravity.google/cli/install.ps1 | iex
+```
+
+</TabItem>
+</Tabs>
+
+These are Google's install commands, from its [quickstart](https://antigravity.google/docs/getting-started?tab=cli#download-and-install).
+
+## 2. Create an API key
+
+In the [console](https://console.tokhive.ai), open **API Keys** and click **Create key**. Give it a name you will recognize, such as the machine it runs on, and click **Create**.
+
+The key starts with `hive_` and is **shown only once**. Keep the dialog open: its **Antigravity CLI** tab shows the setup with your key and an offered model already filled in. Pick your operating system at the top right, open the **Antigravity CLI** tab, and choose a model under **Model ID**. The steps below match what the dialog shows.
+
+## 3. Save the key
+
+The commands below read the key from the `HIVE_API_KEY` environment variable. Save it once so every new terminal has it:
+
+<Tabs groupId="os">
+<TabItem value="unix" label="macOS / Linux">
+
+```sh
+echo "export HIVE_API_KEY='hive_xxxxxxxxxxxxxxxxxxxxxxxxxxxx'" >> ~/.$(basename "$SHELL")rc
+export HIVE_API_KEY='hive_xxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+```
+
+The first line adds the key to `~/.zshrc` or `~/.bashrc`; the second sets it in the terminal you are using now.
+
+</TabItem>
+<TabItem value="windows" label="Windows (PowerShell)">
+
+```powershell
+[Environment]::SetEnvironmentVariable("HIVE_API_KEY", 'hive_xxxxxxxxxxxxxxxxxxxxxxxxxxxx', "User")
+$env:HIVE_API_KEY = 'hive_xxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+```
+
+The first line saves the key for your Windows user; the second sets it in the PowerShell window you are using now.
+
+</TabItem>
+</Tabs>
+
+Use the **Save API key** block from the dialog, which already contains your key.
+
+## 4. Save the TokHive settings file
+
+Antigravity CLI takes an API key and another endpoint only in its Gemini model provider mode. Save this as a settings file of its own:
+
+<Tabs groupId="os">
+<TabItem value="unix" label="macOS / Linux">
+
+`~/.gemini/antigravity-cli/tokhive.json`
+
+</TabItem>
+<TabItem value="windows" label="Windows (PowerShell)">
+
+`%USERPROFILE%\.gemini\antigravity-cli\tokhive.json`
+
+</TabItem>
+</Tabs>
+
+```json
+{
+  "modelProvider": "gemini"
+}
+```
+
+Antigravity CLI reads this file only when you pass it with `--settings`, and never saves it into its own settings. Don't put `modelProvider` into `settings.json` itself: that would switch every session away from your Google sign-in.
+
+## 5. Start Antigravity CLI on TokHive
+
+<Tabs groupId="os">
+<TabItem value="unix" label="macOS / Linux">
+
+```sh
+GEMINI_API_KEY="$HIVE_API_KEY" GOOGLE_GEMINI_BASE_URL=https://api.tokhive.ai/gemini \
+  agy --settings ~/.gemini/antigravity-cli/tokhive.json --model gemini-4-neon
+```
+
+</TabItem>
+<TabItem value="windows" label="Windows (PowerShell)">
+
+```powershell
+$env:GEMINI_API_KEY = $env:HIVE_API_KEY
+$env:GOOGLE_GEMINI_BASE_URL = 'https://api.tokhive.ai/gemini'
+agy --settings "$HOME\.gemini\antigravity-cli\tokhive.json" --model gemini-4-neon
+```
+
+</TabItem>
+</Tabs>
+
+What the parts do:
+
+- `GEMINI_API_KEY` sends your TokHive key instead of a Google one. Antigravity CLI reads it only with `modelProvider` set to `gemini`.
+- `GOOGLE_GEMINI_BASE_URL` points it at TokHive's [Gemini endpoint](../api/gemini.mdx).
+- `--model` picks a model TokHive offers. Keep it: Antigravity CLI's default model isn't one of them. The models you can use are listed on the [price list](https://tokhive.ai/models/) and by [`/gemini/v1beta/models`](../api/models.mdx#gemini-models).
+
+To check that it works, run a one-off request with the same variables and `-p "Reply with exactly OK."` added to the `agy` line. It should answer `OK`. Then open the console's **Call Records** page: the call is listed with its model, tokens and cost.
+
+:::tip[A shorter command]
+On macOS and Linux, an alias in `~/.zshrc` or `~/.bashrc` saves typing the variables each time:
+
+```sh
+alias agy-tokhive='GEMINI_API_KEY="$HIVE_API_KEY" GOOGLE_GEMINI_BASE_URL=https://api.tokhive.ai/gemini agy --settings ~/.gemini/antigravity-cli/tokhive.json --model gemini-4-neon'
+```
+
+Then `agy-tokhive` starts a session on TokHive, and `agy` one on your Google sign-in.
+:::
+
+## What differs from a Google sign-in
+
+- **Calls you didn't type.** Antigravity CLI calls small models on its own, for conversation titles and its safety checks, such as `gemini-3.1-flash-lite-preview` and `gemini-3.8-flash`. On TokHive these are calls like any other: they appear in **Call Records** and are charged.
+- **No Auto mode.** With an API key, `--mode auto` isn't available: Antigravity CLI falls back to its default mode and asks before running tools. In print mode it says so; in an interactive session it doesn't.
+- **Gemini models only.** Through TokHive, Antigravity CLI offers Gemini models. For Claude models, use [Claude Code](./claude-code.mdx).
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| Antigravity CLI asks you to sign in to Google, or runs on your own Google account | The session isn't on TokHive. Check that `--settings` points at the file from step 4, that the file says `"modelProvider": "gemini"`, and that `GEMINI_API_KEY` is set on the same line or in the same window. |
+| `401` or `invalid_api_key` | The terminal doesn't have the key. Open a new terminal after step 3, or check `echo $HIVE_API_KEY` (macOS / Linux) or `$env:HIVE_API_KEY` (Windows). If the key was revoked, create a new one. |
+| `402` or `withdrawable_balance_low` | Gemini models need at least 0.5 USD of withdrawable balance; credits don't count. [Add funds](./deposits.mdx). |
+| `model_not_found` | The model after `--model` isn't offered. Pick one from the [price list](https://tokhive.ai/models/). |
+| `503` or `no_supply` | No account or key can serve that model right now. Retry shortly, or switch to another model. |
+
+Antigravity CLI writes its logs to `~/.gemini/antigravity-cli/log/`. For every error code, see [Errors](../api/overview.mdx#errors).
