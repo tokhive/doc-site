@@ -1,0 +1,143 @@
+---
+sidebar_position: 2.5
+title: Bee Desktop App
+description: "Bee for macOS: link your TokHive account, add OpenAI, Claude or Google accounts in a browser, follow earnings and quota, take PR reviews, and keep supplying from the menu bar."
+---
+
+# Bee Desktop App
+
+Bee also comes as a desktop app for macOS. It does what the command line does: it keeps Bee running in the background and supplies the subscriptions you add. You don't need a terminal, though. You link your TokHive account and add your AI accounts in a browser, and you follow sharing, quota and earnings in one window. The app carries its own Bee inside and updates itself.
+
+![The Bee dashboard: TokHive account, Bee connection, shared accounts, earnings trend and shared tokens](/img/bee-app/dashboard.webp)
+
+## Install
+
+The app runs on **macOS 12 or later**, on Apple silicon and Intel.
+
+1. Download the disk image for your Mac from the [latest release](https://github.com/tokhive/bee/releases/latest): `Bee_<version>_aarch64.dmg` for Apple silicon, `Bee_<version>_x64.dmg` for Intel.
+1. Open it and drag **Bee** to **Applications**.
+1. Open Bee from Applications. The first time, it walks you through setup.
+
+On Linux, and on a Mac where you'd rather use a terminal, install the command line instead; see [Install Bee](./install.mdx). The app and the command line are the same Bee. If a Bee already runs on this Mac from the command line or as a service, the app uses that Bee instead of starting its own, and never stops it. In that case you add and remove accounts with `bee setup`, and closing or quitting the app doesn't stop supplying.
+
+## First run
+
+Setup takes about two minutes, in two steps.
+
+![The welcome screen: earn from quota you don't use, your sign-in stays private, pause or remove at any time](/img/bee-app/welcome.webp)
+
+**1. Link your TokHive account.** Choose **Get started**, then **Sign in to TokHive and link this computer**. Your browser opens the TokHive console. Sign in, or sign up if you have no account yet, and check that the console shows the same code as the app before you confirm. If the browser doesn't open, copy the link and open it in a browser on any device. The code expires after 10 minutes; choose **Get a new code** if it does.
+
+![Confirm in your browser: the app shows the linking code and waits for confirmation](/img/bee-app/link-confirm.webp)
+
+A TokHive account can be linked to one computer. If yours is already linked to another one, linking this Mac replaces it: the other computer finishes the requests it has, then stops.
+
+To supply through a Hive other than the official one, open **Advanced: change the service address** on this step and enter its address.
+
+**2. Add your first AI account.** Choose OpenAI, Claude or Google, then how to sign in; see [Add an account](#add-an-account). Once it is added, the app opens the dashboard. Closing the window from then on keeps Bee running in the menu bar.
+
+## Dashboard
+
+The dashboard is the first page you see. It answers three questions at a glance: which TokHive account this Mac is linked to, whether Bee is connected and receiving requests, and how many accounts are sharing, with any that need you counted in red.
+
+Below are the figures of your **whole TokHive account**, across all your Bees:
+
+- **Earnings:** your total, this month's, and an earnings trend for today, the last 7 days or the last 30 days, split by subscription. **View details** opens the full figures in the console.
+- **Shared tokens:** input, output, cache writes and cache reads over 24 hours, 7 days or 30 days, with the cache hit rate. Click a legend item to hide it; the axis rescales to the rest.
+
+If Bee can't reach TokHive for a moment, the dashboard keeps the last figures and says how old they are.
+
+## Shared accounts
+
+The **Shared accounts** page lists one row per account you supply: the provider, the account's email and how it was added (**Signed in here**, **Browser sign-in** or **Imported file**), its plan, the quota window closest to running out, its [status](./account-status.mdx), and a **Pause sharing** or **Start sharing** button.
+
+![Shared accounts: a Claude account marked Rejected, opened to show the fix and its quota windows, above two Ready accounts](/img/bee-app/accounts.webp)
+
+Open a row to see more:
+
+- **Why it is in its status, and what to do.** When there is something you can fix here, the row offers the button for it, such as **Sign in again** or **I signed in again, check again**. **About this status** opens the matching section of [Account Status](./account-status.mdx).
+- **Every quota window** of the account and when each one resets. A Google account shows its Gemini and Claude quota separately.
+- **The account number**, which identifies the account when you contact support. It is not a secret and is safe to share.
+
+Rows that need you come first and open by themselves, and the sidebar marks the page with a red dot.
+
+**Pausing** stops new requests at once; requests already in progress finish. The account stays added, and your quota is all yours until you start sharing again. **Remove account**, under **⋯**, stops supplying the account from this Mac and releases it from TokHive, so you or anyone else can add it again. If Bee imported the sign-in or signed in itself, that copy is deleted too; the official client stays signed in.
+
+You can supply one account per provider. To change it, remove the current one first.
+
+### Add an account
+
+Choose **+ Add account**, pick a provider, then how Bee gets the account's sign-in:
+
+![Add a Claude account: use the sign-in on this computer, which Bee found, or sign in in the browser](/img/bee-app/add-method.webp)
+
+- **Sign in in the browser** (recommended). Bee signs in to OpenAI, Claude or Google itself and keeps that sign-in apart from the official app's, renewing it as needed. You don't need Codex, Claude Code or Antigravity installed. This is the only way for Google.
+- **Use the sign-in on this computer.** If Codex or Claude Code is already signed in on this Mac, the app finds it and offers it first, so you don't sign in again. For Claude Code, macOS asks whether Bee may read its sign-in from the keychain: choose **Always Allow**.
+- **Import a file**, under **Other ways**: a Codex `auth.json` or a Claude Code `.credentials.json`. If you keep using the official client with the same sign-in, one of them may be signed out, so prefer the browser.
+
+After a browser sign-in the browser normally returns to Bee by itself. If it can't, for example because Codex is signing in on the same port, the app asks you to paste the address the browser stopped on, or for Claude the code its page shows. A sign-in not finished within 10 minutes has to be started again.
+
+When a sign-in expires, **Sign in again** on the account's row renews it in the browser. It only accepts the same account; to supply a different one, the app offers to replace the current account. An account read from Codex or Claude Code can also move to a browser sign-in with **Sign in in the browser instead**, after which it no longer depends on the official client.
+
+## PR review
+
+On the **PR review** page you can let Bee review buyers' pull requests with Claude Code or the Antigravity CLI installed on this Mac. You earn for the usage.
+
+![PR review: the switch is on, Claude Code is ready, the Antigravity CLI is not found, and one review is in progress](/img/bee-app/review.webp)
+
+Before you turn on **Take PR review tasks**, know what it does:
+
+- Each review downloads the buyer's whole repository to this Mac, and deletes it afterwards.
+- Reviews use the quota of the account Claude Code or the Antigravity CLI is signed in to here. If that is also the Claude account you supply, the page says so: reviews and sharing then draw on the same quota.
+- The switch belongs to your TokHive account. Bee on every computer linked to it starts taking reviews.
+
+The page lists each review tool as Bee found it: its path and version, and whether it is **Ready**, **Not found**, **Refused by a setting** or **Not ready**, with what to do about it. **Choose path…** points Bee at a tool it didn't find by itself; **Find automatically** goes back to searching. Below are the reviews in progress, with the repository, the tool and model, and the cost so far. The sidebar counts them, and quitting Bee tells you how many it would stop; TokHive hands stopped reviews to someone else.
+
+## Logs
+
+The **Logs** page shows the last 2,000 lines of Bee's log and follows new ones as they arrive. Filter by level (INFO, WARN or ERROR) or search with ⌘F. **Open the logs folder** opens `~/Library/Logs/ai.tokhive.bee`, and **Export diagnostic report** saves a report with personal data masked, for when you contact support. If Bee runs from the command line or as a service, its log goes wherever that Bee writes it, and this page says so.
+
+## Settings
+
+![Settings: TokHive account, TokHive server, and the General options](/img/bee-app/settings.webp)
+
+- **TokHive account.** The account this Mac is linked to, and **Switch account** to link it to another one. Before switching, choose for each AI account on this Mac whether to move it to the new TokHive account or remove it. Your current link stays until the new account is confirmed.
+- **Start at login** (on by default). Bee starts in the menu bar when you log in, without opening the window.
+- **Keep the computer awake** (off by default). While an account is sharing, your Mac doesn't sleep when idle. The display can still turn off, and closing a laptop's lid still sleeps it. Uses more power.
+- **Keep in the menu bar when the window closes** (on by default).
+- **Notify me when something needs attention** (on by default). See [Menu bar and notifications](#menu-bar-and-notifications).
+- **Language** (System, 中文 or English) and **Appearance** (System, Light or Dark).
+- **Network.** If this Mac reaches ChatGPT, Claude or Google through a proxy, enter the HTTP proxy on this Mac, for example `http://127.0.0.1:7890` from Clash or Surge, and **Test** it. Optionally connect to TokHive through it too. It applies once the background service restarts, which the page offers to do.
+- **Help** and **About.** Export a diagnostic report, open the logs folder, see the versions and device details, and check for updates.
+
+### Keyboard shortcuts
+
+| Action | Shortcut |
+| --- | --- |
+| Switch pages (Dashboard, Shared accounts, PR review, Logs, Settings) | ⌘1 to ⌘5 |
+| Refresh | ⌘R |
+| Search the log | ⌘F |
+| Open settings | ⌘, |
+| Close the window (Bee keeps running) | ⌘W |
+| Quit Bee | ⌘Q |
+
+## Menu bar and notifications
+
+Closing the window doesn't stop supplying: Bee keeps running in the menu bar. Its icon shows how sharing goes, with a badge: a green check while accounts share, a red exclamation when one needs you, an amber pause when all are paused, and a faded icon when the background service has stopped.
+
+The menu bar menu starts with the same summary, then one line per account with its status and one action: pause sharing, resume it, or open Bee when the account needs you. Then come **Open Bee**, **Settings…** and **Quit Bee**.
+
+Notifications are only for what you must handle: a sign-in to renew, an account switch to confirm, an account used elsewhere, a restriction from TokHive, this computer no longer linked, the background service stopped for over a minute, or a PR review tool that needs attention while reviews are on. Nothing that clears by itself, such as an exhausted quota, raises one, and the same problem is notified at most once a day.
+
+**Quitting** Bee, from the menu bar, the Dock or ⌘Q, stops supplying. Requests in progress finish first. Quitting from the menu bar asks before it stops.
+
+## Updates
+
+Bee checks for a new version shortly after it starts and then once a day. When one is out, the settings button is marked; install it under **Settings → About** with **Install and restart**. Sharing pauses for a few seconds while Bee restarts. Updates are signed, and the app installs only an update signed for the version it announces.
+
+## Related
+
+- [Account Status](./account-status.mdx): what each status means and how to fix it.
+- [Before You Supply](./before-you-supply.mdx): account risk, earnings, quota and cost.
+- [Security for Providers](./security.mdx): what Bee, Hive and the TEE can see.
+- [Troubleshooting](./troubleshooting.mdx).
