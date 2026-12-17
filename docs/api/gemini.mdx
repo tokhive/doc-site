@@ -20,7 +20,7 @@ Gemini models are also available through [Chat Completions](chat-completions.mdx
 
 ## Who serves the request
 
-1. **Google subscription accounts**, through Antigravity. They take only requests that Antigravity CLI sends.
+1. **Google subscription accounts**, through Antigravity. They take only requests that Antigravity CLI sends, except for [image models](#image-models).
 2. **Providers' Gemini API and Vertex AI keys**, ranked together. Every other request starts here.
 3. **A vetted API service**, as fallback, when no Provider can take the request. It is charged that service's price, and you can turn it off with **Fallback Supply** on the **Account** page.
 
@@ -108,6 +108,37 @@ The usage comes from the last chunk's `usageMetadata`:
 | Output | `candidatesTokenCount` + `thoughtsTokenCount` |
 
 Credits can't pay for Gemini models. Like Claude models, they are charged to your withdrawable balance (deposits and transferred earnings), and a request needs at least 0.5 USD of it to start; otherwise it returns `402 withdrawable_balance_low`.
+
+## Image models
+
+| Model | ID |
+| --- | --- |
+| Nano Banana 3 | `gemini-nano-banana-3` |
+| Nano Banana 2 | `gemini-3.1-flash-image` |
+
+Image models are served only through this API, with `generateContent` and `streamGenerateContent`. Chat Completions and Responses return `400 wrong_protocol` for them, TokHive has no OpenAI Images endpoint (`/v1/images/*`), and the console's web chat doesn't offer them.
+
+```sh
+curl "https://api.tokhive.ai/gemini/v1beta/models/gemini-nano-banana-3:generateContent" \
+  -H "x-goog-api-key: $HIVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "contents": [{"role": "user", "parts": [{"text": "A watercolor fox in the snow"}]}],
+    "generationConfig": {
+      "responseModalities": ["TEXT", "IMAGE"],
+      "imageConfig": {"imageSize": "2K"}
+    }
+  }'
+```
+
+- **Size.** Set `generationConfig.imageConfig.imageSize` to `1K`, `2K` or `4K`, or leave it out. `8K` returns `400 unsupported_image_size`.
+- **The image** comes back base64-encoded in an `inlineData` part. When streaming, the whole image arrives in a single chunk.
+- **Who serves them.** Google subscription accounts take image requests from any client, not only Antigravity CLI, and so do Providers' Gemini API and Vertex AI keys. The fallback API service doesn't serve image models.
+
+Image models are billed per token like the other Gemini models, with one more price: an image output price per million image tokens. Input and cache reads are billed as above. Output is split in two:
+
+- When `usageMetadata` breaks the output down by modality (`candidatesTokensDetails`), the `IMAGE` entry's `tokenCount` is billed at the image output price, and the rest of the output, thinking included, at the output price.
+- Without that breakdown, which Google subscription accounts don't send, an answer that contains an image outside its thinking has all of `candidatesTokenCount` billed at the image output price and `thoughtsTokenCount` at the output price. An answer without an image is billed at the output price only. A few words of text beside an image are therefore billed at the image price.
 
 ## Conversations
 
