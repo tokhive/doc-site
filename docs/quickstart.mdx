@@ -132,7 +132,7 @@ GEMINI_API_KEY="$HIVE_API_KEY" GOOGLE_GEMINI_BASE_URL=https://api.tokhive.ai/gem
   agy --settings ~/.gemini/antigravity-cli/tokhive.json --model gemini-4-neon
 ```
 
-Antigravity CLI reads the settings file only when you pass it, so a plain `agy` keeps your Google sign-in. Gemini models are charged to your withdrawable balance, not credits.
+Antigravity CLI reads the settings file only when you pass it, so a plain `agy` keeps your Google sign-in. Credits pay for Gemini models, except when the fallback API service serves the request (see [Usage and billing](./api/gemini.mdx#usage-and-billing)).
 
 #### OpenCode
 

@@ -14,7 +14,7 @@ Antigravity CLI is the one client whose Gemini requests Providers' Google subscr
 
 **You need:**
 
-- A TokHive account with at least 0.5 USD of withdrawable balance. Credits can't pay for Gemini models: they are charged to your deposits and transferred earnings (see [Deposits](./deposits.mdx)).
+- A TokHive account with a balance. Credits pay for Gemini models too, except when the [fallback API service](../api/gemini.mdx#who-serves-the-request) serves the request: that needs at least 0.5 USD of withdrawable balance (see [Deposits](./deposits.mdx)).
 - A terminal on macOS, Linux or Windows.
 
 You don't need a Google account. TokHive's setup applies only to the sessions you start with it, so a plain `agy` keeps your own Google sign-in.
@@ -154,7 +154,7 @@ Then `agy-tokhive` starts a session on TokHive, and `agy` one on your Google sig
 | --- | --- |
 | Antigravity CLI asks you to sign in to Google, or runs on your own Google account | The session isn't on TokHive. Check that `--settings` points at the file from step 4, that the file says `"modelProvider": "gemini"`, and that `GEMINI_API_KEY` is set on the same line or in the same window. |
 | `401` or `invalid_api_key` | The terminal doesn't have the key. Open a new terminal after step 3, or check `echo $HIVE_API_KEY` (macOS / Linux) or `$env:HIVE_API_KEY` (Windows). If the key was revoked, create a new one. |
-| `402` or `withdrawable_balance_low` | Gemini models need at least 0.5 USD of withdrawable balance; credits don't count. [Add funds](./deposits.mdx). |
+| `402` or `withdrawable_balance_low` | No Provider can take the request right now, and the fallback API service that could needs at least 0.5 USD of withdrawable balance; credits don't count. Retry shortly, or [add funds](./deposits.mdx). |
 | `model_not_found` | The model after `--model` isn't offered. Pick one from the [price list](https://tokhive.ai/models/). |
 | `503` or `no_supply` | No account or key can serve that model right now. Retry shortly, or switch to another model. |
 

@@ -22,7 +22,7 @@ Gemini models are also available through [Chat Completions](chat-completions.mdx
 
 1. **Google subscription accounts**, through Antigravity. They take only requests that Antigravity CLI sends.
 2. **Providers' Gemini API and Vertex AI keys**, ranked together. Every other request starts here.
-3. **A vetted API service**, as fallback, when no Provider can take the request. It is charged that service's price, and you can turn it off with **Fallback Supply** on the **Account** page.
+3. **A vetted API service**, as fallback, when no Provider can take the request. It is charged that service's price, and you can turn it off with **Fallback Supply** on the **Account** page. Credits can't pay for it: it needs at least 0.5 USD of withdrawable balance (see [Usage and billing](#usage-and-billing)).
 
 When none of them can, the request returns `503 no_supply`.
 
@@ -107,7 +107,9 @@ The usage comes from the last chunk's `usageMetadata`:
 | Cache read | `cachedContentTokenCount` |
 | Output | `candidatesTokenCount` + `thoughtsTokenCount` |
 
-Credits can't pay for Gemini models. Like Claude models, they are charged to your withdrawable balance (deposits and transferred earnings), and a request needs at least 0.5 USD of it to start; otherwise it returns `402 withdrawable_balance_low`.
+Credits pay for Gemini models served by Google accounts or Providers' Gemini API and Vertex AI keys. As with GPT models, credits are spent before your withdrawable balance.
+
+The fallback API service is the exception. Credits can't pay for it: a request it serves is charged to your withdrawable balance (deposits and transferred earnings), and it takes a request only when you have at least 0.5 USD of that balance. When only the fallback could serve a request and your withdrawable balance is below 0.5 USD, the request returns `402 withdrawable_balance_low`.
 
 ## Conversations
 
