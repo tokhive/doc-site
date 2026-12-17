@@ -121,6 +121,28 @@ Stops supplying the account on one platform and releases it in Hive, so another 
 | `--yes` | Remove without asking. Needed when there is no terminal to ask in. |
 | `--egress-config PATH` | Remove the platform from this egress file instead of the default one. |
 
+### `bee api-key`
+
+Adds, lists and removes the official API keys this device supplies, without editing `egress.json` by hand. The same actions are on the **Supplied accounts → API keys** page of the `bee` menu, and keys added in the desktop app show up here too.
+
+```
+bee api-key list [--json]
+bee api-key add --kind KIND [--name NAME] [--key-file PATH]
+bee api-key models --kind KIND [--models ID,ID,...]
+bee api-key remove --id ID [--yes]
+```
+
+`KIND` is `zhipu_api` (a Zhipu pay-as-you-go key), `zhipu_coding` (a Zhipu Coding Plan key) or `openai_api` (an [OpenAI API key](./configuration.mdx#openai_api)). Zhipu takes one key of each kind. Up to 16 OpenAI API keys share one model selection.
+
+- `add` checks the key against the provider's model listing and supplies every model it lists. It asks for the key without showing it, or reads it from standard input or `--key-file`; the key is never a command-line argument. `--name` (at most 40 characters) tells keys apart.
+- `models` without `--models` shows the models a kind's keys supply and the other models their listings showed. With `--models`, it sets the selection.
+- `list` shows each key with its id and what Hive says of it. `--json` prints the same as JSON.
+- `remove` stops supplying a key and has Hive forget it. It shows the key and asks first; `--yes` skips the question. A key Bee stored when you added it is deleted. For a key you wrote into `egress.json` by hand, the key file is left where it is. Stop Bee first: the command refuses while a Bee is running with this device configuration.
+
+A running Bee keeps the keys it started with: `add` and `models` take effect when Bee next starts, and the command says so. Every subcommand takes `--config PATH` to use another device configuration.
+
+`bee api-key` needs Bee v0.0.24 or later.
+
 :::note
 `bee codex-status`, `bee claude-status` and `bee antigravity-status` still work and print one platform's local sign-in as JSON, for scripts written against them. Use `bee account-status` instead.
 :::
