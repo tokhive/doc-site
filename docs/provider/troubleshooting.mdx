@@ -191,7 +191,7 @@ These are the reasons Hive gives. `bee status` and the **Bee Device** page reduc
 | `BEE-ANTIGRAVITY-TIER` | Google reports a tier Bee doesn't supply. Bee supplies the free tier, Google AI Pro and Google AI Ultra of a personal Google account. |
 | `BEE-ANTIGRAVITY-INELIGIBLE` | Google lists the account as not eligible for Antigravity, for example because of its region or account type. It can't supply. |
 | `BEE-ANTIGRAVITY-PROJECT` | Google gave the account no Antigravity project. Open the Antigravity app once with this account, then run `bee antigravity-login` again. |
-| `BEE-ANTIGRAVITY-VERIFY` | Google asks for the account to be verified first. Open the address in the message in a browser signed in to this account; Bee asks again by itself. |
+| `BEE-ANTIGRAVITY-VERIFY` | Google asks for the account to be verified first. Open the address Bee prints (the `Link:` line of `bee account-status`, or the verification address `bee antigravity-login` shows) in a browser signed in to this account and finish Google's check; Bee asks again by itself within 5 minutes. |
 | `BEE-ANTIGRAVITY-DISABLED` | Google has disabled Antigravity for this account under its terms of service. It can't supply while that lasts; the message carries Google's appeal address if there is one. |
 | `BEE-ANTIGRAVITY-FORBIDDEN` | Google refused an account query without a reason Bee recognizes. Check the account works in the Antigravity app, then run `bee antigravity-login`. |
 | `BEE-ANTIGRAVITY-UPSTREAM` | A request to Google failed or wasn't understood. Check the network; Bee's own requests to Google follow `HTTPS_PROXY`, else `connect_proxy`. |

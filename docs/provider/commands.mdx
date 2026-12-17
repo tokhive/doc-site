@@ -101,7 +101,7 @@ It reads the sign-in where `bee run` reads it. By default it only reads it local
 | `--codex-home DIR`, `--codex-store STORE` | Read a Codex sign-in other than the one in `egress.json`. |
 | `--claude-config-dir DIR`, `--claude-store STORE` | Read a Claude Code sign-in other than the one in `egress.json`. |
 
-It fails when Hive can't be asked (for example before pairing) or when a check you asked for with `--verify` or `--capabilities` doesn't complete. A sign-in that can't be read is shown in the report and doesn't make it fail.
+It fails when Hive can't be asked (for example before pairing) or when a check you asked for with `--verify` or `--capabilities` doesn't complete. A sign-in that can't be read is shown in the report and doesn't make it fail. When the upstream gives an address to act on, such as Google's page to verify the account, it's printed on a line of its own, `Link:`, so you can copy it whole (`link` in `--json`).
 
 ### `bee confirm-account --platform PLATFORM --account-fingerprint FP`
 
@@ -155,7 +155,9 @@ Signs in to the Google account to supply through Antigravity and stores the sign
 
 Over SSH or on a machine without a desktop, Bee opens no browser. Open the printed address in a browser on any device and sign in; the browser then ends on an address beginning `http://localhost:51121` that doesn't load there. Paste that whole address into the terminal while Bee waits. If the browser's return reaches the machine, for example through `ssh -L 51121:localhost:51121`, no paste is needed.
 
-Once signed in, Bee adds Google to the [supply configuration](./configuration.mdx) and keeps everything else in it, so you don't need to run `bee setup` again. Restart a running Bee to start supplying the account. On a first run, before `egress.json` exists, `bee start` offers the account with the others. This sign-in is separate from the one in the Antigravity app or Antigravity CLI (`agy`): switching accounts there leaves the account Bee supplies unchanged.
+Once signed in, Bee asks Google once for the account's models and quota, as `bee run` does before the account takes work. Google can accept the sign-in and still ask you to verify the account before it serves Antigravity. Bee then prints the address to verify at on a line of its own: open it in a browser signed in to that account and finish Google's check. A running Bee picks the account up by itself within 5 minutes of the verification, and `bee account-status --platform google --capabilities` checks it at once. The sign-in is kept whatever Google answers.
+
+Bee also adds Google to the [supply configuration](./configuration.mdx) and keeps everything else in it, so you don't need to run `bee setup` again. Restart a running Bee to start supplying the account. On a first run, before `egress.json` exists, `bee start` offers the account with the others. This sign-in is separate from the one in the Antigravity app or Antigravity CLI (`agy`): switching accounts there leaves the account Bee supplies unchanged.
 
 | Option | Meaning |
 | --- | --- |

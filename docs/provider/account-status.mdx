@@ -66,7 +66,7 @@ The upstream is rate limiting the account. Supply resumes after the cooldown. No
 Bee hasn't finished reporting the account to Hive: either its sign-in, or its models and quota. This happens for a few minutes after Bee starts or an account changes.
 
 1. Keep `bee run` going. A report usually arrives within a few minutes.
-2. If **Syncing** lasts longer than 10 minutes, sign in again as described under [Expired](#expired).
+2. If **Syncing** lasts longer than 10 minutes, run `bee account-status --platform PLATFORM --capabilities` on the Bee's machine to see what the upstream answers about the account. If the sign-in is the problem, sign in again as described under [Expired](#expired).
 
 ## Statuses you resolve
 
@@ -126,7 +126,7 @@ Another Provider has already registered this subscription account, and an accoun
 
 ### Unverified
 
-Google refused the account's requests and asked its owner to act. The console shows a **Verify** or **Appeal** link, and `bee status` prints it.
+Google refused the account's requests, or Bee's own check of the account's models and quota, and asked its owner to act. The second shows the status before any request reaches the account, for example right after you sign in. The console shows a **Verify** or **Appeal** link, and `bee status` prints it.
 
 1. **Verify:** open the link while signed in to that Google account and complete Google's check. **Appeal:** Google has suspended Antigravity for the account; open the link and follow Google's appeal. Until Google lifts it, the account can't supply.
 2. If Google signed you out, run `bee antigravity-login` again afterwards.
