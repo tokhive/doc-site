@@ -55,7 +55,7 @@ The account is running as many requests at once as the marketplace allows for it
 
 ### Exhausted
 
-A quota window of the subscription, such as the five-hour or weekly window, is 100% used. Supply resumes when it resets; the console and `bee status` show when. Supplied work uses the same quota you use yourself; see [Before You Supply](./before-you-supply.mdx).
+A quota window of the subscription, such as the five-hour or weekly window, has reached its limit: **100% used** for OpenAI, Claude and the Claude group on a Google account, or **90% used** for the Gemini group on a Google account (leaving 10% for the account's owner). Supply resumes when the window resets; the console and `bee status` show when. Supplied work uses the same quota you use yourself; see [Before You Supply](./before-you-supply.mdx).
 
 ### Throttled
 
@@ -119,10 +119,12 @@ See also [I switched accounts](./troubleshooting.mdx#i-switched-accounts-in-the-
 
 ### Claimed
 
-Another Provider has already registered this subscription account, and an account supplies for one Provider only. For OpenAI, `bee status` prints the email and fingerprint of the account under the status, so you can tell which sign-in it is.
+Either another Provider has already registered this subscription account (an account supplies for one Provider only), or an administrator released it from you. For OpenAI, `bee status` prints the email and fingerprint of the account under the status, so you can tell which sign-in it is.
 
-1. Sign in to the official client with an account no other Provider supplies, then confirm it with `bee account-status --platform PLATFORM` and `bee confirm-account` if Bee asks.
-2. Or ask the Provider who registered the account to release it: they stop their Bee and run `bee remove-account --platform PLATFORM`, or switch to a different account. If it's your own account on another of your Bees, do that there. Bee retries by itself once the account is free. Pausing or disconnecting a Bee does not free an account.
+- **Held by another Provider (`account_in_use`).** Bee and the console show who holds it: a masked email, when they registered it, and whether their Bee is online. Hive also emails the holder (at most once a week) that someone is trying to supply the account.
+  1. Sign in to the official client with an account no other Provider supplies, then confirm it with `bee account-status --platform PLATFORM` and `bee confirm-account` if Bee asks.
+  2. Or ask the Provider who holds the account to release it: they can stop their Bee and run `bee remove-account --platform PLATFORM`, click **Release account** on the **Bee Device** page in the console while their Bee is offline, or switch to a different account. If it's your own account on another of your Bees, do that there. Bee retries by itself once the account is free. Pausing or disconnecting a Bee does not free an account.
+- **Released by an administrator (`account_released`).** An administrator released this account from you, which bars you from registering it again even if nobody else holds it. Sign in to the official client with a different account, or email [hello@tokhive.ai](mailto:hello@tokhive.ai) if you think the release was a mistake.
 
 ### Unverified
 

@@ -109,7 +109,7 @@ Accepts a new account after you switched accounts in the official client. `bee a
 
 ### `bee remove-account --platform PLATFORM`
 
-Stops supplying the account on one platform and releases it in Hive, so another Provider, or another Bee of yours, can register it. Pausing or disconnecting Bee doesn't release an account; this command does.
+Stops supplying the account on one platform and releases it in Hive, so another Provider, or another Bee of yours, can register it. Pausing or disconnecting Bee doesn't release an account; this command does. You can also release an account from the console's **Bee Device** page while your Bee is offline.
 
 - Stop Bee first. A running Bee would register the account again, so the command refuses while one is running.
 - It shows the account Hive holds for this device and asks before removing it.
@@ -123,25 +123,28 @@ Stops supplying the account on one platform and releases it in Hive, so another 
 
 ### `bee api-key`
 
-Adds, lists and removes the official API keys this device supplies, without editing `egress.json` by hand. The same actions are on the **Supplied accounts → API keys** page of the `bee` menu, and keys added in the desktop app show up here too.
+Adds, lists, resumes and removes the official API keys this device supplies, without editing `egress.json` by hand. The same actions are on the **Supplied accounts → API keys** page of the `bee` menu, and OpenAI and Zhipu keys added in the desktop app show up here too.
 
 ```
 bee api-key list [--json]
 bee api-key add --kind KIND [--name NAME] [--key-file PATH]
+bee api-key add --kind vertex_api --project ID [--models ID,ID,...] [--name NAME] [--key-file PATH]
 bee api-key models --kind KIND [--models ID,ID,...]
+bee api-key resume --id ID
 bee api-key remove --id ID [--yes]
 ```
 
-`KIND` is `zhipu_api` (a Zhipu pay-as-you-go key), `zhipu_coding` (a Zhipu Coding Plan key) or `openai_api` (an [OpenAI API key](./configuration.mdx#openai_api)). Zhipu takes one key of each kind. Up to 16 OpenAI API keys share one model selection.
+`KIND` is `openai_api` (OpenAI Platform), `claude_api` (Anthropic), `gemini_api` (Google AI Studio), `vertex_api` (Google Cloud Vertex AI), `zhipu_api` (Zhipu pay-as-you-go) or `zhipu_coding` (Zhipu Coding Plan); see [Official API keys](./configuration.mdx#official-api-keys). Up to 16 OpenAI API keys share one model selection; every other kind takes one key.
 
-- `add` checks the key against the provider's model listing and supplies every model it lists. It asks for the key without showing it, or reads it from standard input or `--key-file`; the key is never a command-line argument. `--name` (at most 40 characters) tells keys apart.
+- `add` checks the key against the provider's model listing and supplies every model it lists. It asks for the key without showing it, or reads it from standard input or `--key-file`; the key is never a command-line argument. `--name` (at most 40 characters) tells keys apart. Vertex AI doesn't list models to a key, so `--kind vertex_api` requires `--project ID` (the Google Cloud project the key belongs to) and checks each model in `--models` (or the Gemini models Hive offers by default) with a free token count, supplying those the key can call.
 - `models` without `--models` shows the models a kind's keys supply and the other models their listings showed. With `--models`, it sets the selection.
+- `resume` asks Hive to re-enable a key it stopped after a vendor refusal (such as an empty balance) once you have fixed the cause. A running Bee must be carrying the key.
 - `list` shows each key with its id and what Hive says of it. `--json` prints the same as JSON.
 - `remove` stops supplying a key and has Hive forget it. It shows the key and asks first; `--yes` skips the question. A key Bee stored when you added it is deleted. For a key you wrote into `egress.json` by hand, the key file is left where it is. Stop Bee first: the command refuses while a Bee is running with this device configuration.
 
 A running Bee keeps the keys it started with: `add` and `models` take effect when Bee next starts, and the command says so. Every subcommand takes `--config PATH` to use another device configuration.
 
-`bee api-key` needs Bee v0.0.24 or later.
+`bee api-key` needs Bee v0.0.24 or later (`claude_api`, `gemini_api`, `vertex_api` and `resume` require a newer release).
 
 :::note
 `bee codex-status`, `bee claude-status` and `bee antigravity-status` still work and print one platform's local sign-in as JSON, for scripts written against them. Use `bee account-status` instead.

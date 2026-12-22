@@ -150,6 +150,10 @@ When the original account is unavailable:
 - Plain text, client tool calls and their results, and inline base64 images can continue on another account.
 - Thinking signatures, file references, remote image URLs, containers and unknown content blocks only make sense on the original account, so the call returns `409 session_context_unavailable`. With a `Retry-After` header, the same history can continue later; without one, start a new conversation.
 
+## Zhipu GLM models
+
+Providers' Zhipu keys (`zhipu_coding` for Claude Code requests, `zhipu_api` for any client) also serve Zhipu GLM models through `/anthropic/v1/messages`, forwarded directly to Zhipu's Anthropic-compatible endpoint. Because Zhipu doesn't validate thinking block signatures across keys, GLM conversations aren't bound to one key.
+
 ## Token counting
 
 ```http

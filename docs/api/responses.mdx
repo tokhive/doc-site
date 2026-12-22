@@ -88,7 +88,7 @@ The response is OpenAI's `response` object (IDs shortened):
 | `input` | A string, or a list of input items. A string becomes one user message. It may be omitted when `instructions` is given. |
 | `instructions` | System-level instructions. |
 | `stream` | `true` for server-sent events. Defaults to `false`. |
-| `tools`, `tool_choice`, `parallel_tool_calls` | Function tools and built-in tools, passed through. |
+| `tools`, `tool_choice`, `parallel_tool_calls` | Function tools and built-in tools, passed through. The built-in `image_generation` tool is refused with `400 unsupported_tool` (use [`/v1/images/generations`](images.mdx) instead). |
 | `reasoning`, `text`, `include`, `service_tier`, `prompt_cache_key` | Passed through. |
 | `store` | Must be `false` or absent. TokHive does not keep responses, so `true` is refused. |
 
@@ -97,7 +97,7 @@ The response is OpenAI's `response` object (IDs shortened):
 Subscriptions accept fewer fields than OpenAI's public API. So that common SDK calls work unchanged, TokHive adapts a request as follows:
 
 - **Removed fields.** `temperature`, `top_p`, `top_logprobs`, `max_output_tokens`, `max_tool_calls`, `truncation`, `metadata`, `user`, `safety_identifier`, `prompt_cache_retention` and `background` are dropped, and the dropped names are listed in the `X-Hive-Ignored-Params` response header. They have no effect: for example, `max_output_tokens` does **not** cap the output length. `"background": true` is refused with `400`.
-- **Refused fields.** `previous_response_id`, like any other unsupported top-level field, returns `400` with `Unsupported parameter: '<field>'`, and the error's `param` names it. To continue a conversation, send its history in `input`.
+- **Refused fields.** `previous_response_id`, like any other unsupported top-level field, returns `400` with `Unsupported parameter: '<field>'`, and the error's `param` names it. To continue a conversation, send its history in `input`. Asking for the built-in `image_generation` tool in `tools` or `tool_choice` returns `400 unsupported_tool` on both `/v1/responses` and `/v1/codex/responses`.
 - **Roles.** A `system` message in `input` is sent as a `developer` message.
 
 A request that needs none of this is forwarded byte for byte, as the official Codex client's requests are.
@@ -125,6 +125,10 @@ A request for a Gemini model is converted to the [Gemini API](gemini.mdx), and i
 - **Settings:** `temperature`, `top_p`, `max_output_tokens` and `text.format` take effect. `metadata`, `user`, `truncation` and similar fields are dropped and named in `X-Hive-Ignored-Params`.
 - **Tools:** function tools are supported. `web_search` on its own becomes Google Search, but can't be mixed with function tools.
 - **Refused with `400`:** `store: true`, `previous_response_id`, `background: true`, `prompt`, remote URLs and file IDs, and other tool types.
+
+## Zhipu GLM models
+
+Zhipu GLM models (such as `glm-5.4`, `glm-5.3` and `glm-5.3-flash`) are served through `/v1/responses` and `/v1/codex/responses` by Providers' Zhipu keys (`zhipu_coding` for Codex requests, `zhipu_api` for any client). Requests are forwarded directly to Zhipu's Responses endpoint without conversion, and GLM conversations aren't bound to one key. GLM models are also listed in [`/v1/codex/models`](models.mdx#codex-model-catalog) when supplied. Chat Completions returns `400 wrong_protocol` for GLM models.
 
 ## Codex
 

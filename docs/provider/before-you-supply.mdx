@@ -19,6 +19,8 @@ A plan takes work only when the marketplace has set a concurrency limit for it. 
 
 A Google account supplies the Gemini models through Antigravity, Google's coding agent. It takes only requests that Consumers send from Antigravity CLI. Other Gemini requests go to Providers' Gemini API and Vertex AI keys. When such a request uses Google Search, Google bills each search to the key's owner, and TokHive charges the Consumer for tokens only. Google's terms also limit Search grounding to apps the key's owner runs, so contributing a key means accepting that risk.
 
+Image models are the exception to the Antigravity CLI rule: when the marketplace offers them, a Google account also takes image requests that any client sends through the native Gemini API. Whether serving clients other than Antigravity CLI adds to the risk to the account has not been assessed.
+
 :::caution[Workspace accounts]
 A Team, Business, Enterprise or Edu seat belongs to the organization that pays for it. Supplying it may break that organization's own rules as well as the vendor's terms. Workspace administrators can usually see usage, and on some plans also content, so work you supply may show up in the organization's usage or compliance records. Supply a workspace seat only if you are entitled to.
 :::
@@ -59,8 +61,9 @@ Weigh the risk against the return. For an account that supplies regularly, earni
 
 ## Your own quota
 
-- Supplied work counts against the **same subscription quota** you use yourself. No part of it is reserved for you.
-- Bee keeps taking work until any of your quota windows (for example the five-hour or weekly window) is **100% used**. Then the account shows `quota_exhausted`, and supply resumes after the window resets.
+- Supplied work counts against the **same subscription quota** you use yourself. For OpenAI and Claude accounts (and Claude models on a Google account), no part of it is reserved for you: Bee keeps taking work until any of your quota windows (for example the five-hour or weekly window) is **100% used**.
+- For Gemini models on a Google account, Bee stops taking Gemini work once the Gemini group's five-hour or weekly window reaches **90% used**, leaving the remaining 10% for you.
+- In both cases, the account shows `quota_exhausted` until the window resets.
 - Supplied work is not added to your ChatGPT or Claude conversation history. OpenAI requests are sent with `store: false`, and Claude requests go through Claude Code's API, not claude.ai. It does show in the usage your vendor reports for the account.
 - To keep quota for yourself, pause supply while you work: `bee pause --platform openai` (or `claude`, or `google`), then `bee resume` when you are done. Work already running finishes; no new work starts.
 - Each account runs at most a fixed number of requests at once, a limit the marketplace sets per plan. When it is reached, new requests wait or go to other providers (`concurrency_full`).
@@ -97,7 +100,7 @@ Claude's **fast mode** is billed to extra usage from the first token. TokHive ne
 | Stop supplying for now | Stop Bee. Hive stops sending work immediately, and there is no penalty. |
 | Stop supplying for good | Stop Bee and [uninstall it](./install.mdx#uninstall). Without a running Bee, the token it sealed can't be used, and it lapses when the access token expires. |
 | Supply a different account | Sign in to it in the official client (for Google, run `bee antigravity-login` again) and confirm the change with `bee confirm-account`. See [I switched accounts](./troubleshooting.mdx#i-switched-accounts-in-the-official-client). |
-| Free an account for another Provider or another of your Bees | Stop Bee and run `bee remove-account --platform PLATFORM`. Stopping or uninstalling Bee alone keeps the account registered to you. |
+| Free an account for another Provider or another of your Bees | Stop Bee and run `bee remove-account --platform PLATFORM`, or while your Bee is offline click **Release account** on the **Bee Device** page in the console. Stopping or uninstalling Bee alone keeps the account registered to you. |
 
 The pairing itself stays on your TokHive account after you stop. You don't need to remove it, and a paired Bee that is not running takes no work. To delete your TokHive account and its data, email [hello@tokhive.ai](mailto:hello@tokhive.ai).
 
