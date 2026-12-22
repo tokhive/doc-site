@@ -6,18 +6,31 @@ description: "Have TokHive review your GitHub pull requests with the model you c
 
 # Code Reviewer
 
-Code Reviewer reviews pull requests on GitHub and comments on them as the TokHive bot. Reviews run in your repository's own GitHub Actions, and model calls are billed by tokens from your balance like any other request. The pull request's code is only read, never built or run.
+Code Reviewer reviews pull requests on GitHub and comments on them as the TokHive bot, and can also run a dedicated **Security scan** on each pull request. Model calls are billed by tokens from your balance like any other request. The pull request's code is only read, never built or run.
+
+## Review modes
+
+Each repository chooses where pull request reviews run:
+
+- **Actions mode.** Reviews run in your repository's own GitHub Actions. Turning a repository on opens a pull request that adds `.github/workflows/tokhive-review.yml`, and reviewing starts once it is merged. On private repositories, reviews use your own Actions minutes.
+- **Agent mode.** Reviews run on the machine of a Provider in the TokHive network, using Claude Code (for Claude models) or the Antigravity CLI (for Gemini models) in read-only mode. No workflow file is needed and reviewing starts immediately, billed by the tokens each review uses up to your cost cap.
+
+:::caution[Code visibility in Agent mode and Security scan]
+In **Agent mode** and **Security scan**, a Provider's machine downloads the repository's code to inspect it, so the Provider can see the full code. For repositories whose code should not leave your own environment, use **Actions mode** and leave **Security scan** off.
+:::
 
 ## Set up
 
 1. In the console, open **Code Reviewer** and click **Connect GitHub**.
 2. Install the TokHive GitHub App on your account or organization, choose its repositories, and authorize it. You return to the console with **GitHub connected.**
-3. Find the repository in the list and click **Turn on**. TokHive opens a pull request that adds `.github/workflows/tokhive-review.yml`.
-4. Merge that pull request. The repository then shows **Reviewing**.
+3. Find the repository in the list, click **Turn on**, and choose **Actions mode** or **Agent mode**.
+   - In **Actions mode**, TokHive opens a pull request that adds `.github/workflows/tokhive-review.yml`; merge it to start reviewing.
+   - In **Agent mode**, reviewing starts right away with no workflow file.
+4. Optionally turn on **Security scan** for any repository (independently of whether PR review is on or which review mode it uses).
 
 If you cannot install apps on your organization, GitHub sends your request to the organization's owners. Once an owner approves it, open **Code Reviewer** again and click **Link an installed account**. The same button links an installation someone else made, as long as your GitHub account can read every repository the App can reach in it and no other TokHive account has linked it. Whoever links an installation first sees its reviews, manages its repositories and pays for them.
 
-GitHub Actions must be enabled for the repository. On private repositories, reviews use your own Actions minutes.
+GitHub Actions must be enabled for repositories using Actions mode.
 
 ## What happens on a pull request
 
@@ -31,18 +44,32 @@ A review has 30 minutes; a small pull request usually takes 2 to 5.
 
 If the pull request is merged or closed while a review is running, the review stops and posts nothing. What it used until then is still billed, and the stopped review isn't listed in the review history. Reopening the pull request starts a new review.
 
+## Security scan
+
+Each repository has an independent **Security scan** switch that works whether PR review is off, in Actions mode or in Agent mode, and requires no workflow file.
+
+When a pull request is opened, updated, reopened or marked ready for review:
+
+1. **Research.** A Provider's Bee inspects the pull request diff and repository code in read-only mode to find candidate security vulnerabilities introduced or exposed by the pull request.
+2. **Verification.** If there are candidates, each one is verified against the code (on another Bee when possible) to filter out false positives.
+3. **Comment.** Confirmed findings meeting your severity threshold (by default `medium` and above) are posted in a separate **Security** summary comment and inline comments. When both PR review and Security scan are on for a repository, the PR review leaves security checks to the scan.
+
+Each stage is billed by token usage up to your configured cost cap. To run a security scan again on demand, comment `/tokhive security` on the pull request (same permissions as `/tokhive review`).
+
 ## Settings
 
 Settings apply to every repository. Change them on the **Settings** tab and click **Save settings**.
 
 | Setting | Default |
 | --- | --- |
-| **Model**: any text model available to you | `gpt-6.2-sol` |
+| **Model (Actions mode)**: any text model available to you | `gpt-6.2-sol` |
+| **Model (Agent mode)** and **cost cap**: Claude or Gemini model run by Bee, and maximum spend per review | `$2` cap |
+| **Security scan model, cost cap and severity threshold**: model, per-scan cap, and minimum severity to report | Follows Agent model, `$2` cap, `medium` and above |
 | **Review style**: Strict, Balanced, Lenient or Roast | Balanced |
 | **Focus areas**: security, performance, bugs, code style, test coverage, documentation | Security, performance, bugs |
 | **Skip pull requests from bots** such as Dependabot | On |
 
-If the default model isn't available to you, choose another, or reviews fail.
+If the chosen model isn't available to you—or in Agent mode / Security scan, if your balance isn't positive (or withdrawable balance is below 0.5 USD for Claude models)—the run fails and says why.
 
 ## Repository rules: REVIEW.md
 
@@ -55,9 +82,9 @@ Put a `REVIEW.md` at the root of your repository to give reviews your own rules,
 
 It is read from the pull request's base branch, so a pull request can't change the rules it is reviewed by. Only the first 10,000 characters are used.
 
-## Run a review again
+## Run a review or scan again
 
-Comment `/tokhive review` on the pull request. It works for the pull request's author and anyone with write access to the repository: TokHive reacts 👀 and starts a review. Anyone else gets 😕 and nothing runs. This also works on a pull request that is already merged or closed.
+Comment `/tokhive review` on the pull request to re-run the PR review, or `/tokhive security` to re-run the Security scan. Both work for the pull request's author and anyone with write access to the repository: TokHive reacts 👀 and starts the run. Anyone else gets 😕 and nothing runs. This also works on a pull request that is already merged or closed.
 
 If TokHive replies that the workflow "predates `/tokhive review`", turn the repository off and on again in the console, and merge the pull request that updates the workflow.
 
@@ -67,7 +94,7 @@ The **Review History** tab lists every review: time, pull request and status (**
 
 ## Turn it off
 
-Click **Turn off** for the repository in the console, then delete `.github/workflows/tokhive-review.yml`. If you uninstall the GitHub App instead, delete the workflow file too, or it keeps starting an Actions job that ends without reviewing.
+Click **Turn off** for the repository in the console (or turn off **Security scan** independently). For repositories that used Actions mode, also delete `.github/workflows/tokhive-review.yml`. If you uninstall the GitHub App instead, delete the workflow file too, or it keeps starting an Actions job that ends without reviewing.
 
 ## Related
 

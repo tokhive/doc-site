@@ -63,7 +63,11 @@ The allowlist of upstream addresses, as `host:port`, that Bee will open connecti
 | OpenAI | `chatgpt.com:443` |
 | Claude | `api.anthropic.com:443` |
 | Google | `cloudcode-pa.googleapis.com:443` and `daily-cloudcode-pa.googleapis.com:443`. Google serves an account with a paid plan from the second and every other account from the first. |
-| OpenAI API keys ([`openai_api`](#openai_api)) | `api.openai.com:443` |
+| OpenAI API keys ([`openai_api`](#official-api-keys)) | `api.openai.com:443` |
+| Claude API key ([`claude_api`](#official-api-keys)) | `api.anthropic.com:443` |
+| Gemini API key ([`gemini_api`](#official-api-keys)) | `generativelanguage.googleapis.com:443` |
+| Vertex AI API key ([`vertex_api`](#official-api-keys)) | `aiplatform.googleapis.com:443` |
+| Zhipu keys ([`zhipu_api`, `zhipu_coding`](#official-api-keys)) | `open.bigmodel.cn:443` |
 
 Every configured platform must have its target, or Bee refuses to start with `BEE-CONFIG-TARGET-MISSING`.
 
@@ -101,17 +105,31 @@ Supplies the Google account signed in with `bee antigravity-login`, for example 
 
 Hive schedules each renewal of the sign-in, and Bee makes it with the refresh token it keeps, which is sent to Google only.
 
-#### `openai_api`
+#### Official API keys
 
-Supplies official OpenAI API keys, from the OpenAI Platform, besides or instead of a ChatGPT subscription. Requests use them when no subscription can take the work. Your quote applies and the platform commission comes out of it; OpenAI bills your account for the calls. `bee setup` doesn't write this entry. Add keys with [`bee api-key add --kind openai_api`](./commands.mdx#bee-api-key) (Bee v0.0.24 or later), or write the entry by hand with the `api.openai.com:443` target. `bee setup` keeps it as you wrote it.
+Besides or instead of subscriptions, Bee can supply official API keys:
 
-Save each key in a file of its own that holds only the key, readable by the user running Bee alone (`chmod 600`). Bee reads the files on every synchronization, so replacing a key needs no restart. Keys are never printed.
+| Entry | Kind | Limit per Bee | Target |
+| --- | --- | --- | --- |
+| `openai_api` | OpenAI Platform API keys | Up to 16 keys (32 across all your Bees) | `api.openai.com:443` |
+| `claude_api` | Anthropic API key | 1 | `api.anthropic.com:443` |
+| `gemini_api` | Google AI Studio Gemini API key | 1 | `generativelanguage.googleapis.com:443` |
+| `vertex_api` | Google Cloud Vertex AI API key | 1 | `aiplatform.googleapis.com:443` |
+| `zhipu_api` | Zhipu mainland (`open.bigmodel.cn`) pay-as-you-go key | 1 | `open.bigmodel.cn:443` |
+| `zhipu_coding` | Zhipu mainland (`open.bigmodel.cn`) Coding Plan key | 1 | `open.bigmodel.cn:443` |
+
+Your quote applies and the platform commission comes out of it; the vendor bills your account (or, for `zhipu_coding`, deducts from your Coding Plan quota). `bee setup` doesn't write these entries, and keeps them as you wrote them. The simplest way to add one is [`bee api-key add --kind KIND`](./commands.mdx#bee-api-key), or **Supplied accounts → API keys** in the `bee` menu: Bee checks the key with its vendor, stores it in a private file and writes the entry and its target in `egress.json`.
+
+To write an entry by hand instead, save each key in a file of its own that holds only the key, readable by the user running Bee alone (`chmod 600`). Bee reads the files on every synchronization, so replacing a key needs no restart. Keys are never printed.
 
 | Field | Meaning |
 | --- | --- |
 | `key_file` | The absolute path of the file holding one key. |
-| `key_files` | Instead of `key_file`: the absolute paths of 1 to 16 files, each holding a different key. Set one of the two, not both. |
-| `models` | The models to supply, 1 to 512 IDs. Every key supplies the models on this list that its OpenAI project can use and TokHive sells. |
+| `key_files` | `openai_api` only, instead of `key_file`: the absolute paths of 1 to 16 files, each holding a different key. Set one of the two, not both. (`key_files` needs Bee v0.0.22 or later.) |
+| `models` | The models to supply, 1 to 512 IDs. Every key supplies the models on this list that the key can use and TokHive sells. |
+| `project` | `vertex_api` only, required: the Google Cloud project ID the Vertex AI key belongs to. |
+
+#### `openai_api`
 
 One key:
 
@@ -134,11 +152,27 @@ Several keys:
 }
 ```
 
-Each key is supplied on its own. On the **Bee Device** page, the **OpenAI API fallback** section lists each key by the first 12 characters of its fingerprint, and you pause it or set its concurrency on its own. A request one key fails can go to another of your keys. `bee status` prints each key's file and fingerprint, then its state.
+Other kinds follow the same shape with `key_file` and `models` (plus `"project"` for `vertex_api`):
 
-You can supply up to 32 OpenAI API keys across all your Bees. When you replace the key in a file, the new key starts with default settings, and the old one shows as offline. A key no Bee has reported for 7 days is removed; you can remove an offline key sooner on the **Bee Device** page.
+```json
+"claude_api": {
+  "key_file": "/home/you/.config/bee/claude.key",
+  "models": ["claude-opus-5-5"]
+},
+"vertex_api": {
+  "key_file": "/home/you/.config/bee/vertex.key",
+  "project": "my-gcp-project",
+  "models": ["gemini-4-argon"]
+},
+"zhipu_coding": {
+  "key_file": "/home/you/.config/bee/zhipu-coding.key",
+  "models": ["glm-5.4", "glm-5.3", "glm-5.3-flash"]
+}
+```
 
-`key_files` needs Bee v0.0.22 or later.
+Each key is supplied on its own. On the **Bee Device** page, official keys appear in the device's **Platform supply** table beside its subscription accounts, showing models, status, Coding Plan quota (for `zhipu_coding`), and controls behind **Manage**. A request one key fails can go to another of your keys. `bee status` prints each key's file and fingerprint, then its state.
+
+When you replace the key in a file, the new key starts with default settings, and the old one shows as offline. A key no Bee has reported for 7 days is removed; you can remove an offline key sooner on the **Bee Device** page. If a vendor refuses a key (for example for an empty balance), top it up and run `bee api-key resume --id ID` to re-enable it.
 
 #### `connect_proxy`
 

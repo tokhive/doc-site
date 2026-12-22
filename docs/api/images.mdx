@@ -1,0 +1,103 @@
+---
+sidebar_position: 7
+title: Images
+description: "Generate images through POST /v1/images/generations using OpenAI subscription accounts."
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Images
+
+```http
+POST /v1/images/generations
+```
+
+OpenAI-compatible image generation, served by paid (non-Free) OpenAI subscription accounts. Official API keys and fallback API services don't serve this endpoint.
+
+For Google's image models (`gemini-nano-banana-3` and `gemini-3.1-flash-image`), use the [Gemini API](gemini.mdx#image-models).
+
+## Model
+
+| Model | ID |
+| --- | --- |
+| GPT Image 2 (Codex) | `gpt-image-2-codex` |
+
+## Example
+
+<Tabs groupId="lang">
+<TabItem value="curl" label="cURL">
+
+```sh
+curl https://api.tokhive.ai/v1/images/generations \
+  -H "Authorization: Bearer $HIVE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-image-2-codex",
+    "prompt": "A watercolor fox in the snow"
+  }'
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+import base64
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://api.tokhive.ai/v1", api_key=os.environ["HIVE_API_KEY"])
+result = client.images.generate(
+    model="gpt-image-2-codex",
+    prompt="A watercolor fox in the snow",
+)
+with open("fox.png", "wb") as f:
+    f.write(base64.b64decode(result.data[0].b64_json))
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript">
+
+```ts
+import fs from "node:fs";
+import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "https://api.tokhive.ai/v1", apiKey: process.env.HIVE_API_KEY });
+const result = await client.images.generate({
+  model: "gpt-image-2-codex",
+  prompt: "A watercolor fox in the snow",
+});
+fs.writeFileSync("fox.png", Buffer.from(result.data[0].b64_json!, "base64"));
+```
+
+</TabItem>
+</Tabs>
+
+## Request
+
+| Field | Notes |
+| --- | --- |
+| `model` | Required. `gpt-image-2-codex`. |
+| `prompt` | Required. Non-empty text prompt. |
+| `n` | Optional. Must be `1` if set; any other value returns `400`. |
+| `response_format` | Optional. Must be `"b64_json"` if set; `"url"` returns `400`. |
+| `stream` | Optional. Must be `false` if set; `true` returns `400`. |
+
+### Ignored parameters
+
+The subscription image endpoint decides output size, quality and format itself. Fields such as `size`, `quality`, `background`, `output_format`, `output_compression`, `moderation`, `style` and `user` are stripped before forwarding and listed in the `X-Hive-Ignored-Params` response header.
+
+## Usage and billing
+
+Images are billed from the upstream response's `usage` once verified:
+
+- Prompt tokens are billed at the model's **input** price.
+- Output image tokens are billed at the model's **image output** price.
+
+Failed or interrupted calls cost nothing.
+
+## Not supported
+
+- `/v1/images/edits` and `/v1/images/variations` return `404`.
+- The built-in `image_generation` tool on `/v1/responses` and `/v1/codex/responses` returns `400 unsupported_tool`.
+- The console's web chat doesn't generate images.

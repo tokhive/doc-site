@@ -156,4 +156,4 @@ Gemini models are not in `/v1/models`, although [Chat Completions](chat-completi
 GET /v1/codex/models
 ```
 
-The model catalog Codex reads through `model_catalog_url` in its config. TokHive fetches it from the upstream for your Codex version and keeps only the models in `/v1/models`. It returns `404 codex_catalog_unavailable` when no catalog is available yet. The console's Codex setup guide fills in this URL for you, so you rarely call it yourself.
+The model catalog Codex reads through `model_catalog_url` in its config. TokHive fetches it from the upstream for your Codex version, keeps the OpenAI models in `/v1/models`, and includes supplied Zhipu GLM models. It returns `404 codex_catalog_unavailable` when no catalog is available yet. The console's Codex setup guide fills in this URL for you, so you rarely call it yourself.
