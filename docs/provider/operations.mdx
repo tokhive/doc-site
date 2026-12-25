@@ -49,6 +49,8 @@ The simplest way is to keep `bee start` running in a terminal. To keep Bee runni
      </dict>
      <key>ThrottleInterval</key>
      <integer>10</integer>
+     <key>ExitTimeOut</key>
+     <integer>330</integer>
      <key>StandardOutPath</key>
      <string>/Users/you/Library/Logs/tokhive-bee.log</string>
      <key>StandardErrorPath</key>
@@ -57,7 +59,7 @@ The simplest way is to keep `bee start` running in a terminal. To keep Bee runni
    </plist>
    ```
 
-   Bee is restarted if it fails, but not after a normal exit. A normal exit includes being replaced by a new device.
+   Bee is restarted if it fails, but not after a normal exit. A normal exit includes being replaced by a new device. `ExitTimeOut` gives Bee time to [finish its work in progress](#stopping-bee) before macOS ends it; add it if your file is from an earlier version of this page.
 
 2. Stop any `bee start` running in a terminal, because only one Bee can use the configuration at a time. Then load the agent:
 
@@ -94,6 +96,12 @@ Environment variables the service needs, such as a proxy, go in `sudo systemctl 
 
 </TabItem>
 </Tabs>
+
+## Stopping Bee
+
+From v0.0.26, a Bee you stop or restart takes no new work and finishes the requests and PR reviews in progress before it exits, waiting up to 5 minutes. With no work in progress it stops within seconds. So Ctrl-C, `systemctl stop` or a restart can take a few minutes on a busy Bee. To wait less, run it with [`bee run --drain-timeout`](./commands.mdx#bee-run).
+
+On Linux, run the [install script](./install.mdx#upgrade) to upgrade, so that the service is updated too: the service of an earlier version may end Bee before it has finished.
 
 ## Keep your logins valid
 

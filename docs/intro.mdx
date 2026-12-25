@@ -243,7 +243,7 @@ A planned optional end-to-end encryption scheme will protect user request data d
 ### Available today
 
 * **The marketplace.** Hive matches each request with a Provider by account health, conversation affinity and price, enforces per-plan concurrency, meters token usage and settles every call.
-* **Bee**, the open-source Provider client for macOS, Linux and Windows (plus a macOS desktop app), supplying ChatGPT subscriptions through Codex, Claude subscriptions through Claude Code, Google accounts through Antigravity, and official API keys (OpenAI, Claude, Gemini, Vertex AI and Zhipu).
+* **Bee**, the open-source Provider client for macOS, Linux and Windows (plus a macOS desktop app), supplying ChatGPT subscriptions through Codex, Claude subscriptions through Claude Code, Google accounts through Antigravity, and official API keys (OpenAI, Claude, Gemini, Vertex AI, Zhipu and Kimi).
 * **Compatible APIs:** OpenAI Responses, Chat Completions and Images (`/v1/images/generations`), Anthropic Messages and token counting, and Google's native Gemini API (including Gemini image models). They work with Codex, Claude Code, Antigravity CLI and the official SDKs, and serve OpenAI, Claude, Gemini and Zhipu GLM models.
 * **Trusted execution.** Provider credentials are sealed to an AMD SEV-SNP TEE, Hive checks the TEE by remote attestation, and every execution has a signed receipt that Hive verifies before settlement.
 * **Fallback supply.** When no Provider can serve a request, vetted premium API services can take it, and Consumers can turn this off.

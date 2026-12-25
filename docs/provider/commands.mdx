@@ -74,11 +74,12 @@ In a script, use `bee setup --platform openai,claude --yes`.
 
 ### `bee run`
 
-Stays connected and serves work in the foreground. Stops on Ctrl-C (SIGINT) or SIGTERM.
+Stays connected and serves work in the foreground. On Ctrl-C (SIGINT) or SIGTERM it takes no new work, finishes the requests and PR reviews in progress, and then stops. It waits up to 5 minutes for them, and with none it exits within seconds; `bee start` stops the same way. (Bee v0.0.26 or later; older releases stop at once.)
 
 | Option | Meaning |
 | --- | --- |
 | `--egress-config PATH` | Use this egress configuration instead of the default `egress.json`. |
+| `--drain-timeout DURATION` | The longest to wait for work in progress when stopping, for example `30s`. Default: `5m`. Work still running after that is cut off. |
 
 ## Accounts and supply
 
@@ -116,6 +117,8 @@ Stops supplying the account on one platform and releases it in Hive, so another 
 - Hive forgets the account, and Bee removes the platform and its upstream hosts from `egress.json`, so the next start doesn't register it again. Hosts an official API key also uses stay.
 - If the desktop app lists the account, it's removed from that list too, along with any sign-in copy the app imported or signed in for it. The official clients' sign-ins aren't touched. To supply the account again, run `bee setup`.
 
+In the `bee` menu, **Remove and release account** on the platform's page under **Supplied accounts** does the same. It stops the background service for the removal and starts it again if anything is left to supply. **Stop supplying** on that page only removes the platform from this machine: Hive keeps the account registered to you.
+
 | Option | What it does |
 | --- | --- |
 | `--yes` | Remove without asking. Needed when there is no terminal to ask in. |
@@ -123,7 +126,7 @@ Stops supplying the account on one platform and releases it in Hive, so another 
 
 ### `bee api-key`
 
-Adds, lists, resumes and removes the official API keys this device supplies, without editing `egress.json` by hand. The same actions are on the **Supplied accounts → API keys** page of the `bee` menu, and OpenAI and Zhipu keys added in the desktop app show up here too.
+Adds, lists, resumes and removes the official API keys this device supplies, without editing `egress.json` by hand. The same actions are on the **Supplied accounts → API keys** page of the `bee` menu, and keys added in the desktop app show up here too.
 
 ```
 bee api-key list [--json]
@@ -134,17 +137,17 @@ bee api-key resume --id ID
 bee api-key remove --id ID [--yes]
 ```
 
-`KIND` is `openai_api` (OpenAI Platform), `claude_api` (Anthropic), `gemini_api` (Google AI Studio), `vertex_api` (Google Cloud Vertex AI), `zhipu_api` (Zhipu pay-as-you-go) or `zhipu_coding` (Zhipu Coding Plan); see [Official API keys](./configuration.mdx#official-api-keys). Up to 16 OpenAI API keys share one model selection; every other kind takes one key.
+`KIND` is `openai_api` (OpenAI Platform), `claude_api` (Anthropic), `gemini_api` (Google AI Studio), `vertex_api` (Google Cloud Vertex AI), `zhipu_api` (Zhipu pay-as-you-go), `zhipu_coding` (Zhipu Coding Plan), `kimi_coding` (Kimi Code membership) or `kimi_api` (Kimi pay-as-you-go); see [Official API keys](./configuration.mdx#official-api-keys). Up to 16 OpenAI API keys share one model selection; every other kind takes one key.
 
 - `add` checks the key against the provider's model listing and supplies every model it lists. It asks for the key without showing it, or reads it from standard input or `--key-file`; the key is never a command-line argument. `--name` (at most 40 characters) tells keys apart. Vertex AI doesn't list models to a key, so `--kind vertex_api` requires `--project ID` (the Google Cloud project the key belongs to) and checks each model in `--models` (or the Gemini models Hive offers by default) with a free token count, supplying those the key can call.
 - `models` without `--models` shows the models a kind's keys supply and the other models their listings showed. With `--models`, it sets the selection.
-- `resume` asks Hive to re-enable a key it stopped after a vendor refusal (such as an empty balance) once you have fixed the cause. A running Bee must be carrying the key.
+- `resume` asks Hive to re-enable a key it stopped after a vendor refusal (such as an empty balance) once you have fixed the cause. A running Bee must be carrying the key. The key's page in the `bee` menu offers the same as **Re-enable this key**.
 - `list` shows each key with its id and what Hive says of it. `--json` prints the same as JSON.
 - `remove` stops supplying a key and has Hive forget it. It shows the key and asks first; `--yes` skips the question. A key Bee stored when you added it is deleted. For a key you wrote into `egress.json` by hand, the key file is left where it is. Stop Bee first: the command refuses while a Bee is running with this device configuration.
 
 A running Bee keeps the keys it started with: `add` and `models` take effect when Bee next starts, and the command says so. Every subcommand takes `--config PATH` to use another device configuration.
 
-`bee api-key` needs Bee v0.0.24 or later (`claude_api`, `gemini_api`, `vertex_api` and `resume` require a newer release).
+`bee api-key` needs Bee v0.0.24 or later; `claude_api`, `gemini_api`, `vertex_api`, `kimi_coding`, `kimi_api` and `resume` need v0.0.26 or later.
 
 :::note
 `bee codex-status`, `bee claude-status` and `bee antigravity-status` still work and print one platform's local sign-in as JSON, for scripts written against them. Use `bee account-status` instead.
