@@ -63,7 +63,7 @@ Rows that need you come first and open by themselves, and the sidebar marks the 
 
 **Pausing** stops new requests at once; requests already in progress finish. The account stays added, and your quota is all yours until you start sharing again. **Remove account**, under **⋯**, stops supplying the account from this Mac and releases it from TokHive, so you or anyone else can add it again. If Bee imported the sign-in or signed in itself, that copy is deleted too; the official client stays signed in.
 
-The app also manages OpenAI and Zhipu official API keys in the same files as [`bee api-key`](./commands.mdx#bee-api-key). If a vendor stops a key (for example for an empty balance), top it up and re-enable it from the key's row.
+The app also adds and manages official API keys (OpenAI, Claude, Gemini, Vertex AI, Zhipu and [Kimi](./configuration.mdx#kimi-keys)), in the same files as [`bee api-key`](./commands.mdx#bee-api-key). If a vendor stops a key (for example for an empty balance), top it up and re-enable it from the key's row.
 
 You can supply one account per provider. To change it, remove the current one first.
 
@@ -135,7 +135,7 @@ The menu bar menu starts with the same summary, then one line per account with i
 
 Notifications are only for what you must handle: a sign-in to renew, an account switch to confirm, an account used elsewhere, a restriction from TokHive, this computer no longer linked, the background service stopped for over a minute, or a PR review tool that needs attention while reviews are on. Nothing that clears by itself, such as an exhausted quota, raises one, and the same problem is notified at most once a day.
 
-**Quitting** Bee, from the menu bar, the Dock or ⌘Q, stops supplying. Requests in progress finish first. Quitting from the menu bar asks before it stops.
+**Quitting** Bee, from the menu bar, the Dock or ⌘Q, stops supplying. Bee waits up to 10 seconds for requests in progress to finish. Quitting from the menu bar asks before it stops.
 
 ## Updates
 

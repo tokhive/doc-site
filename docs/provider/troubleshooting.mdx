@@ -138,7 +138,7 @@ These are the reasons Hive gives. `bee status` and the **Bee Device** page reduc
 | `antigravity_source_unavailable` | waiting for a new Antigravity sign-in | Run `bee antigravity-login`; a running Bee picks it up. |
 | `antigravity_authorization_rejected` | Google authorization rejected | Run `bee antigravity-login`. If Google has disabled Antigravity for the account (`BEE-ANTIGRAVITY-DISABLED`), it can't supply. |
 | `antigravity_confirmation_required` | Google account awaiting confirmation | See [I switched accounts](#i-switched-accounts-in-the-official-client). |
-| `device_draining` | device being replaced; finishing in-flight execution and settlement | Run the new Bee; it takes over once the old one has drained. |
+| `device_draining` | device being replaced; finishing in-flight execution and settlement | If you paired a new device, run the new Bee; it takes over once the old one has drained. If you are stopping Bee, nothing to do: it is finishing its work in progress. |
 | `plan_not_configured` | no concurrency limit configured for this plan | **Administrator.** Email [hello@tokhive.ai](mailto:hello@tokhive.ai). |
 | `banned` | banned by administrator | **Administrator.** Email [hello@tokhive.ai](mailto:hello@tokhive.ai). |
 
