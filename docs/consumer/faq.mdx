@@ -12,7 +12,7 @@ Questions Consumers ask about pricing, billing, accounts, using TokHive and data
 
 ### How is the price of a request set?
 
-Every model has an official price: the vendor's own API price per million tokens, with separate prices for input, output, cache reads and cache writes. A Provider's price is that official price times the Provider's quote multiplier. You pay the Provider's price plus the platform commission: `official price × multiplier × (1 + commission rate)`.
+Every model has an official price: the vendor's own API price per million tokens, with separate prices for input, output, cache reads and cache writes. A Provider's price is that official price times the Provider's quote multiplier. That is what you pay: `official price × multiplier`. The platform commission comes out of the Provider's price and is not added to yours.
 
 Different Providers can charge different prices for the same model. A request goes to an available account in good health: one that already holds your conversation, if there is one, and otherwise usually the cheapest. The price is fixed when the request is dispatched, and **Call Records** shows what each call cost.
 

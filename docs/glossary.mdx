@@ -29,11 +29,11 @@ The Provider client. Bee runs on the Provider's own macOS or Linux machine, keep
 
 ### Buyer price
 
-What a Consumer pays for a model: the Provider's [quote](#quote) plus the platform [commission](#commission), that is `quote × (1 + commission rate)`.
+What a Consumer pays for a model. It equals the Provider's [quote](#quote); the platform [commission](#commission) comes out of it and is not added on top.
 
 ### Commission
 
-The fee Hive charges the Consumer on top of the Provider's quote. It is calculated on the quote and is not deducted from the Provider's earnings.
+The share of the Provider's [quote](#quote) that the platform keeps. The Provider receives `quote × (1 − commission rate)`. The rate can differ between models.
 
 ### Concurrency limit
 
@@ -105,7 +105,7 @@ The time window over which an upstream subscription limits usage, for example 5 
 
 ### Quote
 
-The price a Provider receives for its supply, before commission. A Provider either accepts the platform default or sets its own [multiplier](#quote-multiplier) on the **My Quote** page; the choice applies to all of its models.
+The price a Provider sets for its supply, which is what the Consumer pays. The Provider receives it minus the platform [commission](#commission). A Provider either accepts the platform default or sets its own [multiplier](#quote-multiplier) on the **My Quote** page; the choice applies to all of its models.
 
 ### Quote multiplier
 
