@@ -1,0 +1,107 @@
+---
+sidebar_position: 1.1
+title: Gift Cards
+description: "Redeem a TokHive gift card or check what it is worth, see what the money can be used for, and, if you are an approved issuer, issue and void cards or top up another account."
+---
+
+# Gift Cards
+
+A gift card is a code that adds US dollars to a TokHive balance. It is a way to add funds without holding crypto: you buy a code from a seller, then redeem it in the console. Cards are worth from $1 to $500.
+
+Cards are issued by TokHive users that an administrator has approved, from their own balance. TokHive doesn't sell gift cards itself.
+
+## Redeem a gift card
+
+1. In the console, open **Balances** and click **Gift card**.
+2. Enter the code, which looks like `TH-XXXX-XXXX-XXXX-XXXX`. Upper or lower case, spaces and hyphens don't matter.
+3. To see what the card is worth first, click **Check card**. It shows the amount and the [status](#card-statuses), and doesn't redeem the card.
+4. Click **Redeem**. The amount is added to your balance at once.
+
+A card can be redeemed once, for its full amount, and redeeming can't be undone. Until then, anyone who has the code can redeem it, so keep it to yourself.
+
+Cards you redeemed, and [direct top-ups](#top-up-another-account) you received, are listed on the **Gift cards** tab of the ledger on **Balances**.
+
+### Card statuses
+
+| Status | Meaning |
+| --- | --- |
+| Not redeemed | The card can be redeemed. |
+| Redeemed | The card has been used. |
+| Voided, refund pending | The issuer voided the card. It can't be redeemed; contact the seller. |
+| Voided, refunded | The issuer voided the card and has the money back. It can't be redeemed; contact the seller. |
+| Frozen | An administrator has put the card on hold, for example during a dispute. It can't be redeemed for now; email [hello@tokhive.ai](mailto:hello@tokhive.ai). |
+
+## What gift card money can be used for
+
+Money from a gift card or a direct top-up:
+
+- **Pays for every model,** Claude included.
+- **Can't be withdrawn.** It is shown as **Locked** on **Balances**, and is spent before your withdrawable balance. It can't be used to issue gift cards either.
+- **Isn't a deposit.** It earns no deposit bonus and doesn't count toward [referral](./referrals.mdx) rewards.
+
+If your balance is below zero, the money pays that off first.
+
+## Buy a gift card
+
+Under **Where to buy**, the **Gift card** dialog lists sellers with a link to each one's shop. The list is hidden when there are no sellers to show.
+
+:::caution[Sellers are independent, and you pay them outside TokHive]
+Sellers set their own prices and choose how you pay. The payment never passes through TokHive, so TokHive can't refund what you paid a seller. For a problem with a purchase, contact the seller first.
+:::
+
+After you buy a code, use **Check card** to confirm its amount and status, and redeem it soon: a seller can void a card that hasn't been redeemed.
+
+## Issue gift cards
+
+This part is for approved issuers. An administrator approves each account; once yours is approved, **Gift Cards** appears in the console menu. You set your own price and collect payment yourself, outside TokHive.
+
+### Before you start
+
+- **Set up an authenticator app** in **Account**. Every issue and every direct top-up asks for a code from it.
+- **Have enough withdrawable balance.** Cards are paid from the part of your balance you could withdraw. Locked funds and credits don't count. To use earnings, [transfer them](../glossary.mdx#earnings-transfer) to your balance first. The page shows how much is available for gift cards.
+- **Wait for your requests to finish.** You can't issue cards or top up an account while you have requests running or being settled.
+
+### Issue cards
+
+1. Open **Gift Cards**. Under **Issue gift cards**, enter the **Face value (USD)**, from 1 to 500 with at most 2 decimal places, and the **Number of cards**, up to 50 at a time. All cards issued together have the same face value.
+2. Click **Issue** and check the total to be taken from your balance.
+3. Enter your authenticator code and click **Issue cards**. The total leaves your balance at once. There is no fee.
+4. Save the codes with **Download** or **Copy all**, then click **I saved the codes**.
+
+:::caution[Codes are shown only once]
+After you close the window, nobody can show you the codes again, TokHive included. The list of issued cards shows only the last 4 characters. If you lose a code, void the card and issue a new one.
+:::
+
+**Issued cards** lists every card you issued, with its status.
+
+### Void a card
+
+You can void a card that hasn't been redeemed. Find it under **Issued cards**, click **Void**, and confirm with **Void card**.
+
+- The card stops working at once, and voiding can't be undone.
+- Its amount returns to your balance **72 hours** later, as withdrawable funds. The list shows when the refund is due.
+- A redeemed card can't be voided or taken back.
+- A card an administrator has frozen can't be voided. If a card is frozen while its refund is pending, the refund waits until the card is unfrozen.
+
+If your account is no longer approved, you can't issue cards or top up accounts, but the cards you already issued still work and you can still void those that haven't been redeemed.
+
+### Top up another account
+
+Instead of sending a code, you can put money straight into someone's TokHive balance.
+
+1. On **Gift Cards**, under **Top up an account**, enter the **Recipient's email**, the one they registered with, and an amount from 1 to 500 USD. There is no fee.
+2. Click **Top up** and check the email and the amount.
+3. Enter your authenticator code and click **Send top-up**.
+
+The recipient gets the money at once, under the [same rules](#what-gift-card-money-can-be-used-for) as a redeemed card. You can't top up your own account.
+
+:::caution[A direct top-up can't be reversed]
+There is no code and nothing to void. If you enter the wrong email and it belongs to another account, the money goes there and can't be taken back.
+:::
+
+**Direct top-ups** lists every top-up you sent.
+
+## Related
+
+- [Deposits](./deposits.mdx): add funds with a stablecoin or CFX.
+- [Can I withdraw my balance?](./faq.mdx#can-i-withdraw-my-balance): which part of your balance you can withdraw.

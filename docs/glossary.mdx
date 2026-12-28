@@ -17,7 +17,7 @@ A key issued by Hive that a Consumer uses to call the TokHive API. Keys start wi
 
 ### Balance
 
-The US-dollar funds a Consumer spends on calls. It grows through deposits and through transfers from [earnings](#earnings). A request only needs a balance above 0 to start, and is charged for its actual usage when it finishes, so the balance can go below 0. It is an entry check, not a spending cap.
+The US-dollar funds a Consumer spends on calls. It grows through deposits, [gift cards](#gift-card) and transfers from [earnings](#earnings). A request only needs a balance above 0 to start, and is charged for its actual usage when it finishes, so the balance can go below 0. It is an entry check, not a spending cap.
 
 ### Base price
 
@@ -74,6 +74,10 @@ One dispatch of a [request](#request) to one Provider. If a Provider fails, Hive
 ### Execution receipt
 
 A record signed by the TEE for every execution, proving what was executed. Receipts are listed on the **Execution Receipts** page of the console. See [Execution Receipts](./trust/execution-receipts.mdx).
+
+### Gift card
+
+A code that adds $1 to $500 to the [balance](#balance) of whoever redeems it. Administrator-approved users issue cards from their own balance and sell them outside TokHive. The money pays for every model but can't be withdrawn. See [Gift Cards](./consumer/gift-cards.mdx).
 
 ### Hive
 

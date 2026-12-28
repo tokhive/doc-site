@@ -109,7 +109,7 @@ The usage comes from the last chunk's `usageMetadata`:
 
 Credits pay for Gemini models served by Google accounts or Providers' Gemini API and Vertex AI keys. As with GPT models, credits are spent before your withdrawable balance.
 
-The fallback API service is the exception. Credits can't pay for it: a request it serves is charged to your withdrawable balance (deposits and transferred earnings), and it takes a request only when you have at least 0.5 USD of that balance. When only the fallback could serve a request and your withdrawable balance is below 0.5 USD, the request returns `402 withdrawable_balance_low`.
+The fallback API service is the exception. Credits can't pay for it: a request it serves is charged to your withdrawable balance (deposits, gift cards and transferred earnings), and it takes a request only when you have at least 0.5 USD of that balance. When only the fallback could serve a request and your withdrawable balance is below 0.5 USD, the request returns `402 withdrawable_balance_low`.
 
 ## Image models
 
